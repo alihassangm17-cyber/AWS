@@ -1,0 +1,13 @@
+<div class="modal-bg" onclick="if(event.target===this)this.parentElement.innerHTML=''"><div class="modal">
+<div class="row"><h2>{% if q %}Edit question{% else %}Add custom question{% endif %}</h2><span class="spacer"></span><button class="btn sm" onclick="document.getElementById('modal').innerHTML=''">Close</button></div>
+<p class="help">{% if q %}This changes only this paper's copy. The question bank is not modified.{% else %}Custom questions belong to this paper. Tick "save to question bank" to also keep a draft copy in your bank.{% endif %}</p>
+<form hx-post="{% url 'papers:action' paper.pk %}" hx-target="#editor" hx-swap="outerHTML" hx-on::after-request="if(event.detail.successful) document.getElementById('modal').innerHTML=''" data-flags='{{ type_flags }}'>
+<input type="hidden" name="op" value="{% if q %}edit_question{% else %}add_custom{% endif %}">
+{% if q %}<input type="hidden" name="uid" value="{{ q.uid }}">{% else %}<input type="hidden" name="section" value="{{ section }}">{% endif %}
+<div class="grid g3"><div><label>Question type</label><select name="qtype">{% for t in qtypes %}<option value="{{ t.pk }}" data-code="{{ t.code }}" {% if t.code == selected_type %}selected{% endif %}>{{ t.name }}</option>{% endfor %}</select></div>
+<div><label>Marks</label><input type="number" step="0.25" min="0.25" name="marks" value="{{ marks|stringformat:'s' }}"><div class="help">Ignored when sub-questions are used (their marks are added up).</div></div>
+{% if not q %}<div><label>Difficulty</label><select name="difficulty">{% for v,l in difficulties %}<option value="{{ v }}" {% if v == 'MEDIUM' %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+<div><label>Chapter</label><select name="chapter"><option value="">(none)</option>{% for c in chapters %}<option value="{{ c.pk }}">{{ c }}</option>{% endfor %}</select></div>
+<div><label><input type="checkbox" name="save_to_bank"> Save to my question bank (as draft)</label></div>{% endif %}</div>
+{% include "components/question_fields.html" %}
+<p style="margin-top:14px"><button class="btn primary" type="submit">{% if q %}Save changes{% else %}Add to paper{% endif %}</button></p></form></div></div>

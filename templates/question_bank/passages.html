@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% load rich %}{% block title %}Passages{% endblock %}
+{% block content %}<h1>Comprehension passages</h1><p class="muted">A passage is stored once and shared by its questions.</p>
+{% for e in errors %}<div class="msg error">{{ e }}</div>{% endfor %}
+<form method="post" class="card">{% csrf_token %}<h2>New passage</h2>
+<label>Title</label><input type="text" name="title" required maxlength="200">
+<label>Chapter</label><select name="chapter" required>{% for c in chapters %}<option value="{{ c.pk }}">{{ c.curriculum_subject.grade.name }} · {{ c }}</option>{% endfor %}</select>
+<label>Passage text</label><div class="rte" data-upload="{% url 'question_bank:upload_image' %}"><div class="rte-body" contenteditable="true"></div><input type="hidden" name="content_html"></div>
+<p><button class="btn primary">Save passage</button></p></form>
+<div class="card"><h2>Existing passages</h2>{% for p in passages %}<details><summary>{{ p.title }} <span class="muted">· {{ p.chapter }} · {{ p.questions.count }} question(s)</span></summary><div class="rich">{% rich p.content %}</div></details>{% empty %}<p class="muted">None yet.</p>{% endfor %}</div>{% endblock %}

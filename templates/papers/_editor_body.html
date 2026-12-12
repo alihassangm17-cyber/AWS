@@ -1,0 +1,76 @@
+{% load rich %}
+<div id="editor" data-action-url="{% url 'papers:action' paper.pk %}" data-reorder-url="{% url 'papers:reorder' paper.pk %}">
+{% if error %}<div class="msg error">{{ error }}</div>{% endif %}
+<div class="topbar"><div>
+<h1>{{ paper.title }} <span class="badge {% if paper.is_final %}ok{% endif %}">{{ paper.get_status_display }} · r{{ paper.revision_number }}</span>
+<span class="state {{ paper.validation_state }}" title="Validation state">{{ paper.get_validation_state_display }}</span></h1>
+<div class="muted">{{ paper.curriculum_subject.grade.name }} · {{ paper.curriculum_subject.subject.name }} · {{ paper.duration_minutes }} min ·
+ Required <b>{{ target|money }}</b> · Displayed <b>{{ totals.displayed_marks|money }}</b> · Attemptable <b>{{ totals.attemptable_marks|money }}</b> marks ·
+ <span id="save-state">All changes saved {{ paper.updated_at|date:"H:i:s" }}</span></div></div>
+<div class="row">
+{% if editable %}
+<button class="btn sm" {% if not can_undo %}disabled{% endif %} hx-post="{% url 'papers:action' paper.pk %}" hx-vals='{"op":"undo"}' hx-target="#editor" hx-swap="outerHTML">↶ Undo</button>
+<button class="btn sm" {% if not can_redo %}disabled{% endif %} hx-post="{% url 'papers:action' paper.pk %}" hx-vals='{"op":"redo"}' hx-target="#editor" hx-swap="outerHTML">↷ Redo</button>
+<button class="btn sm" hx-post="{% url 'papers:action' paper.pk %}" hx-vals='{"op":"checkpoint"}' hx-target="#editor" hx-swap="outerHTML">Save</button>
+<a class="btn sm" href="{% url 'branding:paper' paper.pk %}">Design</a>
+{% endif %}
+<a class="btn sm" target="_blank" href="{% url 'exports:html' paper.pk 'question_paper' %}">Preview</a>
+{% if editable %}<form method="post" action="{% url 'papers:finalize' paper.pk %}">{% csrf_token %}<button class="btn sm primary" {% if paper.validation_state == 'INVALID' %}disabled title="Fix the issues first"{% endif %}>Finalize</button></form>
+<form method="post" action="{% url 'papers:delete' paper.pk %}">{% csrf_token %}<button class="btn sm danger" onclick="return confirm('Delete this draft?')">Delete</button></form>
+{% elif paper.is_final %}
+<a class="btn sm primary" href="{% url 'exports:list' paper.pk %}">Documents / PDFs</a>
+<form method="post" action="{% url 'papers:revise' paper.pk %}">{% csrf_token %}<button class="btn sm">Create new revision to edit</button></form>
+{% endif %}</div></div>
+
+{% if report.issues %}<div class="card"><h3>Validation</h3>
+{% for i in report.issues %}<div><span class="badge {% if i.level == 'INVALID' %}bad{% else %}warn{% endif %}">{% if i.level == "INVALID" %}Error{% else %}Attention{% endif %}</span> {{ i.message }}</div>{% endfor %}
+{% if editable %}<div style="margin-top:8px"><button class="btn sm" hx-post="{% url 'papers:action' paper.pk %}" hx-vals='{"op":"sync_blueprint"}' hx-target="#editor" hx-swap="outerHTML" title="Adopt the paper's current section sizes and attemptable total as the new blueprint">Update blueprint to match this paper</button></div>{% endif %}</div>
+{% else %}<div class="msg success">Paper is valid.</div>{% endif %}
+
+{% if editable %}
+<details class="card"><summary><b>Paper settings</b></summary>
+<form hx-post="{% url 'papers:action' paper.pk %}" hx-target="#editor" hx-swap="outerHTML" hx-trigger="change"><input type="hidden" name="op" value="settings">
+<div class="grid g3"><div><label>Title</label><input type="text" name="title" value="{{ paper.title }}"></div>
+<div><label>Duration (minutes)</label><input type="number" min="1" name="duration_minutes" value="{{ paper.duration_minutes }}"></div>
+<div><label>Total marks required</label><input type="number" step="0.25" min="0.25" name="total_marks" value="{{ paper.total_marks|stringformat:'s' }}"></div>
+<div><label>Exam date</label><input type="text" name="exam_date" value="{{ paper.meta.exam_date }}" placeholder="e.g. 15 March 2027"></div>
+<div><label>Academic year</label><input type="text" name="academic_year" value="{{ paper.meta.academic_year }}"></div>
+<div><label>Exam code</label><input type="text" name="exam_code" value="{{ paper.meta.exam_code }}"></div></div>
+<label>General instructions</label><textarea name="instructions" rows="2">{{ paper.instructions }}</textarea></form></details>
+{% endif %}
+
+{% for sec in sections %}
+<div class="pe-section" data-section-id="{{ sec.s.id }}">
+<header><form class="row" style="flex:1" {% if editable %}hx-post="{% url 'papers:action' paper.pk %}" hx-target="#editor" hx-swap="outerHTML" hx-trigger="change"{% endif %}>
+<input type="hidden" name="op" value="edit_section"><input type="hidden" name="section" value="{{ sec.s.id }}">
+<input type="text" name="title" value="{{ sec.s.title }}" style="max-width:260px;font-weight:700" {% if not editable %}readonly{% endif %}>
+<input type="text" name="instructions" value="{{ sec.s.instructions }}" placeholder="Section instructions" style="flex:1" {% if not editable %}readonly{% endif %}>
+<span class="muted">Attempt</span><input type="number" name="attempt_count" min="1" max="{{ sec.t.count }}" value="{{ sec.s.attempt_count }}" style="width:70px" {% if not editable %}readonly{% endif %}>
+<span class="muted">of {{ sec.t.count }}</span></form>
+<span class="badge info">Displayed {{ sec.t.displayed_marks|money }}</span><span class="badge ok">Attemptable {{ sec.t.attemptable_marks|money }}</span>
+{% if editable %}<button class="btn sm" hx-get="{% url 'papers:picker' paper.pk %}?section={{ sec.s.id }}" hx-target="#modal">+ From bank</button>
+<button class="btn sm" hx-get="{% url 'papers:custom_modal' paper.pk %}?section={{ sec.s.id }}" hx-target="#modal">+ Custom</button>
+{% if not sec.items %}<button class="btn sm danger" hx-post="{% url 'papers:action' paper.pk %}" hx-vals='{"op":"remove_section","section":"{{ sec.s.id }}"}' hx-target="#editor" hx-swap="outerHTML">Remove section</button>{% endif %}{% endif %}</header>
+{% for it in sec.items %}
+<div class="pe-q" data-uid="{{ it.q.uid }}" {% if editable %}draggable="true"{% endif %}>
+<span class="handle" title="Drag to reorder">⠿</span><b>Q{{ it.n }}.</b>
+<div><div class="rich">{% if it.q.snapshot.passage %}<div style="background:#f8fafc;border-left:3px solid #cbd5e1;padding:6px 10px;margin-bottom:6px"><b>{{ it.q.snapshot.passage.title }}</b>{% rich it.q.snapshot.passage.content %}</div>{% endif %}{% rich it.q.snapshot.content %}</div>
+{% if it.q.snapshot.options %}<ol type="A" style="margin:4px 0">{% for o in it.q.snapshot.options %}<li {% if o.is_correct %}style="font-weight:700"{% endif %}><span class="rich">{% rich o.content %}</span></li>{% endfor %}</ol>{% endif %}
+{% for p in it.q.snapshot.parts %}<div class="rich">({{ p.label }}) {% rich p.content %} <span class="badge">{{ p.marks|money }}</span></div>{% endfor %}
+<div class="help">{{ it.q.snapshot.type_name }} · {{ it.q.snapshot.chapter }} · {{ it.q.snapshot.difficulty|title }}{% if it.q.is_custom %} · custom{% endif %}{% if it.correct %} · correct: {{ it.correct }}{% endif %}</div>
+{% for i in it.issues %}<div class="help" style="color:{% if i.level == 'INVALID' %}var(--bad){% else %}var(--warn){% endif %}">⚠ {{ i.message }}</div>{% endfor %}</div>
+<div class="row" style="flex-direction:column;align-items:flex-end">
+{% if editable %}<form hx-post="{% url 'papers:action' paper.pk %}" hx-target="#editor" hx-swap="outerHTML" hx-trigger="change"><input type="hidden" name="op" value="set_marks"><input type="hidden" name="uid" value="{{ it.q.uid }}">
+<input type="number" step="0.25" min="0.25" name="marks" value="{{ it.marks|stringformat:'s' }}" style="width:76px" {% if it.q.snapshot.parts %}readonly title="Sum of sub-question marks"{% endif %}></form>
+<div class="row"><button class="btn sm" hx-get="{% url 'papers:edit_modal' paper.pk it.q.uid %}" hx-target="#modal">Edit</button>
+<button class="btn sm" hx-get="{% url 'papers:picker' paper.pk %}?uid={{ it.q.uid }}" hx-target="#modal">Replace</button>
+<button class="btn sm" hx-post="{% url 'papers:action' paper.pk %}" hx-vals='{"op":"duplicate","uid":"{{ it.q.uid }}"}' hx-target="#editor" hx-swap="outerHTML">Duplicate</button>
+<button class="btn sm danger" hx-post="{% url 'papers:action' paper.pk %}" hx-vals='{"op":"remove","uid":"{{ it.q.uid }}"}' hx-target="#editor" hx-swap="outerHTML" hx-confirm="Remove this question from the paper?">Delete</button></div>
+{% else %}<span class="badge">{{ it.marks|money }} marks</span>{% endif %}</div></div>
+{% empty %}<div class="pe-drop" style="padding:14px;color:var(--muted)">No questions in this section.</div>{% endfor %}
+{% if sec.items %}<div class="pe-drop" style="height:10px"></div>{% endif %}
+</div>{% endfor %}
+{% if editable %}<div class="card"><form class="row" hx-post="{% url 'papers:action' paper.pk %}" hx-target="#editor" hx-swap="outerHTML"><input type="hidden" name="op" value="add_section"><input type="text" name="title" placeholder="New section title" style="max-width:300px"><button class="btn sm">Add section</button></form></div>{% endif %}
+<details class="card"><summary><b>Revision history</b> <span class="muted">(undo/redo position: {{ paper.history_pointer }})</span></summary>
+{% for e in events %}<div class="help">{% if e.seq == paper.history_pointer %}<b>▶</b>{% endif %} #{{ e.seq }} · {{ e.created_at|date:"d M H:i:s" }} · {{ e.action }} · {{ e.summary }}</div>{% endfor %}</details>
+</div>

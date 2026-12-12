@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Sign in{% endblock %}
+{% block content %}<div class="card"><h1>Sign in</h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn primary" type="submit">Sign in</button>
+<input type="hidden" name="next" value="{{ next }}"></form>
+<p class="help">New institution? <a href="{% url 'accounts:register' %}">Register your institution</a></p></div>{% endblock %}

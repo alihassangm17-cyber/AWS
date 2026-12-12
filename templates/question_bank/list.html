@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}Question bank{% endblock %}
+{% block content %}
+<div class="topbar"><div><h1>Question bank</h1><div class="muted">English · {{ page.paginator.count }} question{{ page.paginator.count|pluralize }}</div></div>
+<div class="row">{% if can_write %}<a class="btn primary" href="{% url 'question_bank:create' %}">New question</a>{% endif %}<a class="btn" href="{% url 'question_bank:passages' %}">Passages</a></div></div>
+<form method="get" class="card filters">
+<div><label>Search</label><input type="text" name="q" value="{{ f.q }}"></div>
+<div><label>Class</label><select name="curriculum_subject"><option value="">All</option>{% for o in offerings %}<option value="{{ o.pk }}" {% if f.curriculum_subject == o.pk|stringformat:'s' %}selected{% endif %}>{{ o.grade.name }} · {{ o.subject.name }}</option>{% endfor %}</select></div>
+<div><label>Type</label><select name="qtype"><option value="">All</option>{% for t in qtypes %}<option value="{{ t.code }}" {% if f.qtype == t.code %}selected{% endif %}>{{ t.name }}</option>{% endfor %}</select></div>
+<div><label>Difficulty</label><select name="difficulty"><option value="">All</option>{% for v,l in difficulties %}<option value="{{ v }}" {% if f.difficulty == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+<div><label>Status</label><select name="status"><option value="">All</option>{% for v,l in statuses %}<option value="{{ v }}" {% if f.status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+<div><button class="btn" type="submit">Filter</button></div></form>
+<form method="post" action="{% url 'question_bank:bulk' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+<div class="card"><table><tr><th></th><th>Code</th><th>Question</th><th>Type</th><th>Chapter</th><th>Level</th><th>Marks</th><th>Status</th></tr>
+{% load rich %}
+{% for q in page %}<tr><td>{% if q.bank.institution_id %}<input type="checkbox" name="ids" value="{{ q.pk }}">{% endif %}</td>
+<td><a href="{% url 'question_bank:detail' q.pk %}">{{ q.code }}</a>{% if not q.bank.institution_id %} <span class="badge info">shared</span>{% endif %}{% if q.provenance == 'AI_DRAFT' %} <span class="badge warn">AI draft</span>{% endif %}</td>
+<td>{{ q.search_text|truncatechars:80 }}</td><td>{{ q.qtype.name }}</td><td>{{ q.chapter.number }}. {{ q.chapter.title|truncatechars:24 }}</td><td>{{ q.get_difficulty_display }}</td><td>{{ q.marks|money }}</td>
+<td><span class="badge {% if q.status == 'PUBLISHED' or q.status == 'APPROVED' %}ok{% elif q.status == 'REJECTED' %}bad{% elif q.status == 'IN_REVIEW' %}warn{% endif %}">{{ q.get_status_display }}</span></td></tr>
+{% empty %}<tr><td colspan="8" class="muted">No questions match.</td></tr>{% endfor %}</table>
+<div class="row" style="margin-top:12px"><span class="muted">Bulk action on selected:</span>
+{% if can_write %}<button class="btn sm" name="to" value="IN_REVIEW">Submit for review</button>{% endif %}
+{% if can_review %}<button class="btn sm" name="to" value="APPROVED">Approve</button><button class="btn sm" name="to" value="PUBLISHED">Publish</button>{% endif %}
+<span class="spacer"></span>{% if page.has_previous %}<a class="btn sm" href="?{{ qparams }}&page={{ page.previous_page_number }}">Previous</a>{% endif %}<span class="muted">Page {{ page.number }} of {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a class="btn sm" href="?{{ qparams }}&page={{ page.next_page_number }}">Next</a>{% endif %}</div></div></form>
+{% endblock %}

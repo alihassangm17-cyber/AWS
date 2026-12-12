@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Documents{% endblock %}
+{% block content %}<div class="topbar"><div><h1>Documents · {{ paper.title }}</h1><div class="muted">Revision {{ paper.revision_number }} · {{ paper.get_status_display }}</div></div><a class="btn" href="{% url 'papers:editor' paper.pk %}">Back to paper</a></div>
+{% if not paper.is_final %}<div class="msg warning">Finalize the paper to generate PDFs. You can still preview each document in the browser.</div>{% endif %}
+<div class="card"><h2>Generate</h2><form method="post" action="{% url 'exports:generate' paper.pk %}" class="row">{% csrf_token %}
+{% for v,l in kinds %}<button class="btn" name="kind" value="{{ v }}" {% if not paper.is_final %}disabled{% endif %}>{{ l }}</button>{% endfor %}
+<button class="btn primary" name="kind" value="all" {% if not paper.is_final %}disabled{% endif %}>All four</button></form>
+<p class="help">Browser preview: {% for v,l in kinds %}<a target="_blank" href="{% url 'exports:html' paper.pk v %}">{{ l }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}</p></div>
+<div class="card"><h2>Export history</h2><table><tr><th>Document</th><th>Created</th><th>By</th><th>Size</th><th></th></tr>
+{% for e in exports %}<tr><td>{{ e.get_kind_display }}</td><td>{{ e.created_at|date:"d M Y H:i" }}</td><td>{{ e.created_by.email }}</td><td>{{ e.size|filesizeformat }}</td><td><a class="btn sm" href="{% url 'exports:download' e.pk %}">Download</a></td></tr>
+{% empty %}<tr><td colspan="5" class="muted">Nothing exported yet.</td></tr>{% endfor %}</table></div>{% endblock %}

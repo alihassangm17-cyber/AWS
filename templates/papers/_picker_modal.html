@@ -1,0 +1,15 @@
+{% load rich %}<div class="modal-bg" onclick="if(event.target===this)this.parentElement.innerHTML=''"><div class="modal">
+<div class="row"><h2>{% if uid %}Replace question{% else %}Add from question bank{% endif %}</h2><span class="spacer"></span><button class="btn sm" onclick="document.getElementById('modal').innerHTML=''">Close</button></div>
+<form class="filters" hx-get="{% url 'papers:picker' paper.pk %}" hx-target="#modal" hx-trigger="change, keyup delay:400ms from:input[name=q]">
+<input type="hidden" name="section" value="{{ section|default:'' }}"><input type="hidden" name="uid" value="{{ uid|default:'' }}">
+<div><label>Search</label><input type="text" name="q" value="{{ f.q }}"></div>
+<div><label>Chapter</label><select name="chapter"><option value="">All</option>{% for c in chapters %}<option value="{{ c.pk }}" {% if f.chapter == c.pk|stringformat:'s' %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></div>
+<div><label>Type</label><select name="qtype"><option value="">All</option>{% for t in qtypes %}<option value="{{ t.code }}" {% if f.qtype == t.code %}selected{% endif %}>{{ t.name }}</option>{% endfor %}</select></div>
+<div><label>Difficulty</label><select name="difficulty"><option value="">All</option>{% for v,l in difficulties %}<option value="{{ v }}" {% if f.difficulty == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+<div><label>Marks</label><input type="number" step="0.25" name="marks" value="{{ f.marks }}"></div>
+<div><label>Source</label><input type="text" name="source" value="{{ f.source }}"></div></form>
+<table style="margin-top:10px">{% for q in results %}<tr><td><b>{{ q.code }}</b><div class="help">{{ q.qtype.name }} · {{ q.get_difficulty_display }} · {{ q.marks|money }} marks · {{ q.chapter }}</div></td>
+<td>{{ q.search_text|truncatechars:140 }}</td><td><button class="btn sm primary" hx-post="{% url 'papers:action' paper.pk %}" hx-target="#editor" hx-swap="outerHTML"
+hx-vals='{"op":"{% if uid %}replace{% else %}add_bank{% endif %}","question":"{{ q.pk }}","uid":"{{ uid|default:'' }}","section":"{{ section|default:'' }}"}'
+hx-on::after-request="if(event.detail.successful) document.getElementById('modal').innerHTML=''">{% if uid %}Use this{% else %}Add{% endif %}</button></td></tr>
+{% empty %}<tr><td class="muted">No eligible approved or published questions match.</td></tr>{% endfor %}</table></div></div>

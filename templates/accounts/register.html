@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Register{% endblock %}
+{% block content %}<div class="card"><h1>Register your institution</h1>
+<p class="muted">You become the Institution Owner and can add teachers and reviewers afterwards.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn primary" type="submit">Create workspace</button></form>
+<p class="help"><a href="{% url 'accounts:login' %}">Already registered? Sign in</a></p></div>{% endblock %}

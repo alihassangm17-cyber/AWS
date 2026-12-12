@@ -1,0 +1,11 @@
+{% extends "pdf/base.html" %}{% load rich %}
+{% block body %}
+{% for s in sections %}<div class="sec"><h2><span>{{ s.title }}</span><span>{{ s.totals.attemptable_marks|money }} marks</span></h2>
+<table class="grid"><tr><th style="width:44px">Q</th><th style="width:48px">Marks</th><th>Answer</th></tr>
+{% for q in s.questions %}<tr><td>Q{{ q.n }}</td><td>{{ q.marks|money }}</td><td>
+{% if q.options %}<span class="ok">({{ q.correct_letter }})</span> <span class="rich">{% rich q.correct_content %}</span>
+{% elif q.parts %}{% for p in q.parts %}<div>({{ p.label }}) <span class="rich">{% if p.answer %}{% rich p.answer %}{% else %}<i>—</i>{% endif %}</span></div>{% endfor %}
+{% elif q.snap.marking_style == 'RUBRIC' %}<i>Assessed with the rubric (see the marking scheme).</i>{% if q.snap.answer %}<div class="rich">{% rich q.snap.answer %}</div>{% endif %}
+{% elif q.snap.answer %}<span class="rich">{% rich q.snap.answer %}</span>{% else %}<i>No expected answer recorded.</i>{% endif %}
+{% if q.snap.explanation %}<div class="small"><b>Explanation:</b> <span class="rich">{% rich q.snap.explanation %}</span></div>{% endif %}</td></tr>{% endfor %}</table></div>{% endfor %}
+{% endblock %}

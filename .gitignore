@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+*.sqlite3
+/media/*
+!/media/.gitkeep
+/staticfiles/
+.deps/
+.pytest_cache/
+.venv/
+node_modules/
+backups/

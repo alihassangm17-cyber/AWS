@@ -1,0 +1,37 @@
+{# Shared rich question fields. Context: rich (content_html, answer_html, explanation_html, options, parts, rubric) #}
+<label>Question text</label>
+<div class="rte" data-upload="{% url 'question_bank:upload_image' %}"><div class="rte-body" contenteditable="true">{{ rich.content_html|safe }}</div><input type="hidden" name="content_html"></div>
+
+<div data-show-if="options" class="card" style="margin-top:12px"><h3>Options <span class="help">(select the correct one)</span></h3>
+<div id="options" data-options>
+{% for o in rich.options %}<div class="opt-row"><input type="radio" name="option_correct" value="{{ forloop.counter0 }}" {% if o.correct %}checked{% endif %}>
+<div class="rte" data-upload="{% url 'question_bank:upload_image' %}"><div class="rte-body" contenteditable="true">{{ o.html|safe }}</div><input type="hidden" name="option_html"></div>
+<button type="button" class="btn sm danger" data-remove=".opt-row" title="Remove option">✕</button></div>{% endfor %}
+</div><button type="button" class="btn sm" data-add="#options" data-template="#tpl-option">+ Add option</button></div>
+
+<div data-show-if="parts" class="card"><h3>Sub-questions <span class="help">(marks must add up to the question marks)</span></h3>
+<div id="parts">
+{% for p in rich.parts %}<div class="part-row"><input type="text" name="part_label" value="{{ p.label }}" placeholder="(a)">
+<div><div class="rte" data-upload="{% url 'question_bank:upload_image' %}"><div class="rte-body" contenteditable="true">{{ p.html|safe }}</div><input type="hidden" name="part_html"></div>
+<div class="help">Expected answer</div><div class="rte" data-upload="{% url 'question_bank:upload_image' %}"><div class="rte-body" contenteditable="true">{{ p.answer_html|safe }}</div><input type="hidden" name="part_answer_html"></div></div>
+<input type="number" step="0.25" min="0" name="part_marks" value="{{ p.marks }}" placeholder="marks"><button type="button" class="btn sm danger" data-remove=".part-row">✕</button></div>{% endfor %}
+</div><button type="button" class="btn sm" data-add="#parts" data-template="#tpl-part">+ Add sub-question</button></div>
+
+<div data-show-if="answer"><label>Expected answer / marking notes</label>
+<div class="rte" data-upload="{% url 'question_bank:upload_image' %}"><div class="rte-body" contenteditable="true">{{ rich.answer_html|safe }}</div><input type="hidden" name="answer_html"></div></div>
+
+<div data-show-if="rubric" class="card" style="margin-top:12px"><h3>Rubric <span class="help">(weights must total 100%; leave blank for the type default)</span></h3>
+<div id="rubric">{% for r in rich.rubric %}<div class="row" style="margin-bottom:6px"><input type="text" name="rubric_criterion" value="{{ r.criterion }}"><input type="number" step="0.5" name="rubric_weight" value="{{ r.weight }}" style="width:100px"><button type="button" class="btn sm danger" data-remove=".row">✕</button></div>{% endfor %}</div>
+<button type="button" class="btn sm" data-add="#rubric" data-template="#tpl-rubric">+ Add criterion</button></div>
+
+<label>Explanation / solution (optional)</label>
+<div class="rte" data-upload="{% url 'question_bank:upload_image' %}"><div class="rte-body" contenteditable="true">{{ rich.explanation_html|safe }}</div><input type="hidden" name="explanation_html"></div>
+
+<template id="tpl-option"><div class="opt-row"><input type="radio" name="option_correct" value="0">
+<div class="rte" data-upload="{% url 'question_bank:upload_image' %}"><div class="rte-body" contenteditable="true"></div><input type="hidden" name="option_html"></div>
+<button type="button" class="btn sm danger" data-remove=".opt-row">✕</button></div></template>
+<template id="tpl-part"><div class="part-row"><input type="text" name="part_label" placeholder="(a)"><div>
+<div class="rte" data-upload="{% url 'question_bank:upload_image' %}"><div class="rte-body" contenteditable="true"></div><input type="hidden" name="part_html"></div>
+<div class="help">Expected answer</div><div class="rte" data-upload="{% url 'question_bank:upload_image' %}"><div class="rte-body" contenteditable="true"></div><input type="hidden" name="part_answer_html"></div></div>
+<input type="number" step="0.25" min="0" name="part_marks" placeholder="marks"><button type="button" class="btn sm danger" data-remove=".part-row">✕</button></div></template>
+<template id="tpl-rubric"><div class="row" style="margin-bottom:6px"><input type="text" name="rubric_criterion" placeholder="Criterion"><input type="number" step="0.5" name="rubric_weight" style="width:100px"><button type="button" class="btn sm danger" data-remove=".row">✕</button></div></template>

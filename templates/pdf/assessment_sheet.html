@@ -1,0 +1,11 @@
+{% extends "pdf/base.html" %}{% load rich %}
+{% block student %}<div class="student"><div>Student name: <span class="line" style="min-width:260px"></span></div>
+<div>Roll no.: {% if design.roll_style == 'boxes' %}<span class="rollbox">{% for _ in roll_range %}<i></i>{% endfor %}</span>{% else %}<span class="line" style="min-width:120px"></span>{% endif %}</div></div>{% endblock %}
+{% block body %}
+<table class="grid"><tr><th>Q</th><th>Section</th><th>Maximum marks</th><th style="width:90px">Marks awarded</th></tr>
+{% for s in sections %}{% for q in s.questions %}<tr><td>Q{{ q.n }}</td><td>{{ s.title }}{% if s.optional %} <span class="small">(attempt any {{ s.attempt_count }} of {{ s.totals.count }})</span>{% endif %}</td><td>{{ q.marks|money }}</td><td>&nbsp;</td></tr>{% endfor %}{% endfor %}
+<tr><td colspan="2"><b>Total</b></td><td><b>{{ attempt_total|money }}</b></td><td>&nbsp;</td></tr></table>
+<p><b>Total obtained:</b> ________ / {{ attempt_total|money }}</p>
+<p><b>Teacher remarks:</b></p><div style="border:1px solid #111;height:70px"></div>
+<p style="margin-top:22px"><b>Checked by:</b> ______________________ &nbsp;&nbsp; <b>Signature:</b> ______________________ &nbsp;&nbsp; <b>Date:</b> ____________</p>
+{% endblock %}

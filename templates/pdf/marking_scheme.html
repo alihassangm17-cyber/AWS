@@ -1,0 +1,17 @@
+{% extends "pdf/base.html" %}{% load rich %}
+{% block body %}
+<p class="small">Marks are shown per question. Where a section is optional, only the stated number of questions is marked. Accept answers that convey the same meaning with acceptable grammar unless the scheme says otherwise.</p>
+{% for s in sections %}<div class="sec"><h2><span>{{ s.title }}</span><span>Displayed {{ s.totals.displayed_marks|money }} · Attemptable {{ s.totals.attemptable_marks|money }}</span></h2>
+<div class="rule">{% if s.optional %}Attempt any {{ s.attempt_count }} of {{ s.totals.count }}.{% else %}Attempt all.{% endif %}</div>
+<table class="grid"><tr><th style="width:42px">Q</th><th style="width:46px">Marks</th><th>Correct answer / expected points</th><th style="width:36%">Marking breakdown</th></tr>
+{% for q in s.questions %}<tr><td>Q{{ q.n }}</td><td>{{ q.marks|money }}</td>
+<td>{% if q.options %}<span class="ok">({{ q.correct_letter }})</span> <span class="rich">{% rich q.correct_content %}</span>
+{% elif q.parts %}{% for p in q.parts %}<div>({{ p.label }}) <span class="rich">{% if p.answer %}{% rich p.answer %}{% else %}<i>—</i>{% endif %}</span></div>{% endfor %}
+{% elif q.snap.answer %}<span class="rich">{% rich q.snap.answer %}</span>{% elif q.snap.marking_style == 'RUBRIC' %}<i>Open response, assess with the rubric.</i>{% else %}<i>No expected answer recorded.</i>{% endif %}
+{% if q.snap.explanation %}<div class="small"><b>Notes:</b> <span class="rich">{% rich q.snap.explanation %}</span></div>{% endif %}</td>
+<td>{% if q.options %}{{ q.marks|money }} for the correct option; none otherwise.
+{% elif q.parts %}{% for p in q.parts %}<div>({{ p.label }}): {{ p.marks|money }}</div>{% endfor %}
+{% elif q.rubric %}<table class="grid" style="margin:0"><tr><th>Criterion</th><th>%</th><th>Marks</th></tr>{% for r in q.rubric %}<tr><td>{{ r.criterion }}</td><td>{{ r.weight|money }}</td><td>{{ r.marks|money }}</td></tr>{% endfor %}</table>
+{% else %}{{ q.marks|money }} for a complete and correct answer; award partial marks for partially correct answers.{% endif %}</td></tr>{% endfor %}</table></div>{% endfor %}
+<div class="total">Total obtainable: {{ attempt_total|money }} marks</div>
+{% endblock %}

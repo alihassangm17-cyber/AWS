@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load rich %}{% block title %}Blueprints{% endblock %}
+{% block content %}<div class="topbar"><div><h1>Saved blueprints</h1><div class="muted">Reusable examination configurations.</div></div>
+{% if can_manage %}<a class="btn primary" href="{% url 'generator:wizard' %}?new=1">New blueprint</a>{% endif %}</div>
+{% for it in items %}<div class="card"><div class="row"><h2>{{ it.bp.name }}</h2><span class="muted">{{ it.bp.curriculum_subject.grade.name }} · {{ it.bp.curriculum_subject.subject.name }}</span><span class="spacer"></span>
+<a class="btn sm primary" href="{% url 'generator:wizard' %}?blueprint={{ it.bp.pk }}">Use / edit</a>
+{% if can_manage %}<form method="post" action="{% url 'blueprints:delete' it.bp.pk %}">{% csrf_token %}<button class="btn sm danger" onclick="return confirm('Delete this blueprint?')">Delete</button></form>{% endif %}</div>
+<div class="muted">Total {{ it.bp.total_marks|money }} marks · {{ it.bp.duration_minutes }} min · displayed {{ it.displayed|money }} / attemptable {{ it.attemptable|money }}</div>
+<table><tr><th>Section</th><th>Displayed</th><th>Attempt</th><th>Marks each</th></tr>
+{% for s in it.sections %}<tr><td>{{ s.title }}</td><td>{{ s.displayed_count }}</td><td>{{ s.attempt_count }}</td><td>{{ s.marks_per_question|money }}</td></tr>{% endfor %}</table></div>
+{% empty %}<div class="card muted">No blueprints saved yet.</div>{% endfor %}{% endblock %}

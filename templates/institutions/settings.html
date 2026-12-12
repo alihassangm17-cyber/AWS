@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Institution settings{% endblock %}
+{% block content %}<div class="topbar"><div><h1>Institution settings</h1><div class="muted">Permanent institution profile. Individual papers can override name and logo in the Paper Design Studio.</div></div></div>
+<form method="post" enctype="multipart/form-data" class="card">{% csrf_token %}
+{{ form.non_field_errors }}
+<div class="grid g2">
+{% for f in form %}<div>{{ f.label_tag }}{{ f }}{{ f.errors }}{% if f.help_text %}<div class="help">{{ f.help_text }}</div>{% endif %}</div>{% endfor %}
+</div>
+{% if branding.logo_id %}<p>Current logo:<br><img src="{% url 'institutions:asset' branding.logo_id %}" alt="logo" style="max-height:80px"></p>{% endif %}
+<p><button class="btn primary" type="submit">Save settings</button></p></form>{% endblock %}
