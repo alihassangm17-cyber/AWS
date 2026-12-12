@@ -1,9 +1,11 @@
 {% load static %}<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{% block title %}Institution Test Generator{% endblock %}</title>
-<link rel="stylesheet" href="{% static 'css/app.css' %}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="{% static 'css/app.css' %}"><link rel="stylesheet" href="{% static 'css/theme.css' %}">
 <script src="{% static 'js/htmx.min.js' %}" defer></script>
-<script src="{% static 'js/richeditor.js' %}" defer></script>
+<script src="{% static 'js/richeditor.js' %}" defer></script><script src="{% static 'js/motion.js' %}" defer></script>
 {% block head %}{% endblock %}</head>
 <body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
 {% if user.is_authenticated and institution %}
@@ -24,8 +26,8 @@
   <form method="post" action="{% url 'accounts:logout' %}" style="margin-top:20px">{% csrf_token %}<button class="btn sm" type="submit">Sign out ({{ user.email }})</button></form>
 </nav>
 <main class="main">
-{% else %}<main class="auth">{% endif %}
-{% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}
+{% else %}<main class="auth-wrap">{% endif %}
+{% if user.is_authenticated and institution %}{% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}{% endif %}
 {% block content %}{% endblock %}
 </main>
 {% if user.is_authenticated and institution %}</div>{% endif %}

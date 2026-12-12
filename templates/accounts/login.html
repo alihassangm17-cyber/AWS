@@ -1,5 +1,8 @@
 {% extends "base.html" %}{% block title %}Sign in{% endblock %}
-{% block content %}<div class="card"><h1>Sign in</h1>
-<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn primary" type="submit">Sign in</button>
-<input type="hidden" name="next" value="{{ next }}"></form>
-<p class="help">New institution? <a href="{% url 'accounts:register' %}">Register your institution</a></p></div>{% endblock %}
+{% block content %}
+<section class="auth-art"><div class="sun"></div><h1 style="animation:fadeUp .8s both">Build better exams, faster.</h1>
+<p style="animation:fadeUp .8s .15s both">Generate, edit and print professional English test papers from your own question bank.</p></section>
+<section class="auth-form"><div class="card"><h1 style="font-size:28px">Sign in</h1>
+{% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn primary" type="submit">Sign in</button><input type="hidden" name="next" value="{{ next }}"></form>
+<p class="help">New institution? <a href="{% url 'accounts:register' %}">Register your institution</a></p></div></section>{% endblock %}

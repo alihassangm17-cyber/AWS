@@ -1,11 +1,11 @@
 {% extends "base.html" %}{% block title %}Dashboard{% endblock %}
 {% block content %}
-<div class="topbar"><div><h1>{{ institution.name }}</h1><div class="muted">Welcome back, {{ user.display_name }}.</div></div>
-{% if can.papers_generate %}<a class="btn primary" href="{% url 'generator:wizard' %}">Generate Test</a>{% endif %}</div>
+<section class="hero"><h1>{{ institution.name }}</h1><p>Welcome back, {{ user.display_name }}. Ready to build the next paper?</p>
+{% if can.papers_generate %}<a class="btn primary" href="{% url 'generator:wizard' %}">Generate Test</a>{% endif %}</section>
 <div class="grid g4">
-<div class="card"><div class="stat">{{ question_count }}</div>Questions<div class="help">{{ published_count }} usable by the generator</div></div>
-<div class="card"><div class="stat">{{ blueprint_count }}</div>Saved blueprints</div>
-<div class="card"><div class="stat">{{ paper_count }}</div>Generated papers</div>
+<div class="card"><div class="stat" data-count="{{ question_count }}">{{ question_count }}</div>Questions<div class="help">{{ published_count }} usable by the generator</div></div>
+<div class="card"><div class="stat" data-count="{{ blueprint_count }}">{{ blueprint_count }}</div>Saved blueprints</div>
+<div class="card"><div class="stat" data-count="{{ paper_count }}">{{ paper_count }}</div>Generated papers</div>
 <div class="card"><h3>Quick actions</h3>
 <a href="{% url 'question_bank:list' %}">Manage Question Bank</a><br>
 {% if can.imports_run %}<a href="{% url 'imports:list' %}">Bulk Import Questions</a><br>{% endif %}
