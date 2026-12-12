@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="hero"><h1>{{ institution.name }}</h1><p>Welcome back, {{ user.display_name }}. Ready to build the next paper?</p>
+{% if can.papers_generate %}<a class="btn primary" href="{% url 'generator:wizard' %}">Generate Test</a>{% endif %}</section>
+<div class="grid g4">
+<div class="card"><div class="stat" data-count="{{ question_count }}">{{ question_count }}</div>Questions<div class="help">{{ published_count }} usable by the generator</div></div>
+<div class="card"><div class="stat" data-count="{{ blueprint_count }}">{{ blueprint_count }}</div>Saved blueprints</div>
+<div class="card"><div class="stat" data-count="{{ paper_count }}">{{ paper_count }}</div>Generated papers</div>
+<div class="card"><h3>Quick actions</h3>
+<a href="{% url 'question_bank:list' %}">Manage Question Bank</a><br>
+{% if can.imports_run %}<a href="{% url 'imports:list' %}">Bulk Import Questions</a><br>{% endif %}
+<a href="{% url 'blueprints:list' %}">Saved Blueprints</a><br><a href="{% url 'papers:list' %}">Generated Papers</a><br>
+{% if can.design_manage %}<a href="{% url 'branding:studio' %}">Paper Design Studio</a>{% endif %}</div></div>
+<div class="grid g2"><div class="card"><h2>Recent papers</h2>
+{% for p in recent_papers %}<div class="row"><a href="{% url 'papers:editor' p.id %}">{{ p.title }}</a><span class="badge">{{ p.get_status_display }}</span><span class="muted">{{ p.updated_at|date:"d M Y H:i" }}</span></div>{% empty %}<p class="muted">No papers yet.</p>{% endfor %}</div>
+<div class="card"><h2>Recent activity</h2>{% for a in activity %}<div class="help">{{ a.created_at|date:"d M H:i" }} · {{ a.actor.email|default:"system" }} · {{ a.action }}</div>{% empty %}<p class="muted">Nothing yet.</p>{% endfor %}</div></div>
+{% endblock %}

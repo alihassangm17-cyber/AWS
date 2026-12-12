@@ -1,0 +1,7 @@
+<div class="sec-row card" style="margin-bottom:10px"><div class="grid g4">
+<div><label>Title</label><input type="text" name="sec_title_{{ i }}" value="{{ s.title }}" required></div>
+<div><label>Marks per question</label><input type="number" step="0.25" min="0.25" name="sec_marks_{{ i }}" value="{{ s.marks_per_question }}"></div>
+<div><label>Questions displayed</label><input type="number" min="1" name="sec_disp_{{ i }}" value="{{ s.displayed }}"></div>
+<div><label>Attempt (any)</label><input type="number" min="1" name="sec_att_{{ i }}" value="{{ s.attempt }}"></div></div>
+<label>Question types allowed</label><select name="sec_qtypes_{{ i }}" multiple size="5">{% for t in qtypes %}<option value="{{ t.code }}" {% if t.code in s.qtypes %}selected{% endif %}>{{ t.name }}</option>{% endfor %}</select>
+<label>Section instructions</label><input type="text" name="sec_instr_{{ i }}" value="{{ s.instructions }}"><p style="margin:6px 0 0"><button type="button" class="btn sm danger" data-rm="1">Remove section</button></p></div>

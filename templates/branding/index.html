@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Paper Design Studio{% endblock %}
+{% block content %}<h1>Paper Design Studio</h1><p class="muted">Design profiles are reusable starting points. Each paper keeps its own copy, so changing a paper never alters your institution profile.</p>
+<div class="card"><h2>Design profiles</h2><table><tr><th>Name</th><th>Template</th><th></th></tr>
+{% for p in profiles %}<tr><td>{{ p.name }} {% if p.pk == default_id %}<span class="badge ok">default</span>{% endif %}</td><td>{{ p.get_template_display }}</td>
+<td class="row"><a class="btn sm" href="{% url 'branding:profile' p.pk %}">Edit</a>{% if p.pk != default_id %}<form method="post" action="{% url 'branding:default' p.pk %}">{% csrf_token %}<button class="btn sm">Make default</button></form>{% endif %}</td></tr>{% endfor %}</table></div>
+<div class="card"><h2>Design a specific paper</h2>{% for p in papers %}<div><a href="{% url 'branding:paper' p.pk %}">{{ p.title }}</a> <span class="muted">draft · {{ p.updated_at|date:"d M" }}</span></div>{% empty %}<p class="muted">No draft papers. Finalized papers have a frozen design; create a revision to change it.</p>{% endfor %}</div>{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% load static %}{% block title %}{{ paper.title }}{% endblock %}
+{% block head %}<script src="{% static 'js/paper_editor.js' %}" defer></script>{% endblock %}
+{% block content %}
+{% include "papers/_editor_body.html" %}
+<div id="modal"></div>
+{% endblock %}

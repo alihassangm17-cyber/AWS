@@ -1,0 +1,34 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Institution Test Generator{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="{% static 'css/app.css' %}"><link rel="stylesheet" href="{% static 'css/theme.css' %}">
+<script src="{% static 'js/htmx.min.js' %}" defer></script>
+<script src="{% static 'js/richeditor.js' %}" defer></script><script src="{% static 'js/motion.js' %}" defer></script>
+{% block head %}{% endblock %}</head>
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+{% if user.is_authenticated and institution %}
+<div class="layout">
+<nav class="sidebar">
+  <a class="brand" href="{% url 'dashboard' %}">Test Generator</a>
+  <div class="inst">{{ institution.name }}<br>{{ role|default:"Platform admin" }}</div>
+  {% url 'dashboard' as u_dash %}
+  <a class="nav {% if request.path == '/' %}active{% endif %}" href="{% url 'dashboard' %}">Dashboard</a>
+  <a class="nav {% if '/questions/' in request.path %}active{% endif %}" href="{% url 'question_bank:list' %}">Question Bank</a>
+  {% if can.imports_run %}<a class="nav {% if '/imports/' in request.path %}active{% endif %}" href="{% url 'imports:list' %}">Bulk Import</a>{% endif %}
+  {% if can.papers_generate %}<a class="nav {% if '/generator/' in request.path %}active{% endif %}" href="{% url 'generator:wizard' %}">Paper Generator</a>{% endif %}
+  <a class="nav {% if '/blueprints/' in request.path %}active{% endif %}" href="{% url 'blueprints:list' %}">Saved Blueprints</a>
+  <a class="nav {% if '/papers/' in request.path %}active{% endif %}" href="{% url 'papers:list' %}">Generated Papers</a>
+  {% if can.design_manage %}<a class="nav {% if '/design/' in request.path %}active{% endif %}" href="{% url 'branding:studio' %}">Paper Design Studio</a>{% endif %}
+  {% if can.institution_manage %}<a class="nav {% if '/institution/settings' in request.path %}active{% endif %}" href="{% url 'institutions:settings' %}">Institution Settings</a>{% endif %}
+  {% if can.users_manage %}<a class="nav {% if '/institution/users' in request.path %}active{% endif %}" href="{% url 'institutions:users' %}">User Management</a>{% endif %}
+  <form method="post" action="{% url 'accounts:logout' %}" style="margin-top:20px">{% csrf_token %}<button class="btn sm" type="submit">Sign out ({{ user.email }})</button></form>
+</nav>
+<main class="main">
+{% else %}<main class="auth-wrap">{% endif %}
+{% if user.is_authenticated and institution %}{% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}{% endif %}
+{% block content %}{% endblock %}
+</main>
+{% if user.is_authenticated and institution %}</div>{% endif %}
+</body></html>

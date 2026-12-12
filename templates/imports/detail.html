@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load rich %}{% block title %}Import {{ batch.filename }}{% endblock %}
+{% block content %}<div class="topbar"><div><h1>{{ batch.filename }} <span class="badge">{{ batch.get_status_display }}</span></h1><div class="muted">{{ total }} row(s) · {{ counts.ok }} ok · {{ counts.warning }} with warnings · {{ counts.error }} with errors</div></div><a class="btn" href="{% url 'imports:list' %}">All imports</a></div>
+{% if batch.message %}<div class="msg {% if batch.status == 'IMPORTED' %}success{% else %}error{% endif %}">{{ batch.message }}</div>{% endif %}
+{% if batch.status == 'UNSUPPORTED' or batch.status == 'FAILED' %}<div class="card">Nothing was imported from this file.</div>{% else %}
+{% if editable %}<form method="post" action="{% url 'imports:mapping' batch.pk %}" class="card"><h2>2. Map columns</h2><div class="grid g4">
+{% for c in canon %}<div><label>{{ c }}</label><select name="map_{{ c }}"><option value="">—</option>{% for h in headers %}<option value="{{ h }}" {% if mapping|get_item:c == h %}selected{% endif %}>{{ h }}</option>{% endfor %}</select></div>{% endfor %}</div>
+<p class="help">Remaining option_/part columns are matched automatically by name.</p><button class="btn primary">Save mapping and validate</button></form>{% endif %}
+<form id="commit-form" method="post" action="{% url 'imports:commit' batch.pk %}"><input type="hidden" name="selection_submitted" value="1">{% csrf_token %}</form>
+<div class="card">
+<h2>3. Review</h2><table><tr><th></th><th>Row</th><th>Question</th><th>Chapter</th><th>Type</th><th>Status</th></tr>
+{% for r in rows %}<tr><td>{% if editable and r.v and r.v.status != 'error' %}<input type="checkbox" form="commit-form" name="include" value="{{ r.n }}" {% if r.include %}checked{% endif %}>{% endif %}</td><td>{{ r.n }}</td>
+<td>{{ r.fields.question_content|truncatechars:90 }}{% for i in r.issues %}<div class="help" style="color:{% if i.level == 'ERROR' %}var(--bad){% else %}var(--warn){% endif %}">{{ i.level|title }}: {{ i.message }}</div>{% endfor %}</td>
+<td>{{ r.fields.chapter }}</td><td>{{ r.fields.question_type }}</td><td>{% if r.v %}<span class="badge {% if r.v.status == 'ok' %}ok{% elif r.v.status == 'warning' %}warn{% else %}bad{% endif %}">{{ r.v.status }}</span>{% else %}—{% endif %}</td></tr>
+{% if editable %}<tr><td></td><td colspan="5"><details><summary class="help">Correct this row</summary>
+<form method="post" action="{% url 'imports:row' batch.pk r.n %}" class="grid g4">{% csrf_token %}
+<div><label>chapter</label><input type="text" name="chapter" value="{{ r.fields.chapter }}"></div><div><label>topic</label><input type="text" name="topic" value="{{ r.fields.topic }}"></div>
+<div><label>question_type</label><input type="text" name="question_type" value="{{ r.fields.question_type }}"></div><div><label>difficulty</label><input type="text" name="difficulty" value="{{ r.fields.difficulty }}"></div>
+<div><label>marks</label><input type="text" name="marks" value="{{ r.fields.marks }}"></div><div><label>correct_option</label><input type="text" name="correct_option" value="{{ r.fields.correct_option }}"></div>
+<div style="grid-column:span 2"><label>answer</label><input type="text" name="answer" value="{{ r.fields.answer }}"></div>
+<div style="grid-column:span 4"><label>question_content</label><textarea name="question_content" rows="2">{{ r.fields.question_content }}</textarea></div>
+<div><button class="btn sm" type="submit">Save row</button></div></form></details></td></tr>{% endif %}{% endfor %}</table>
+{% if editable %}<p><button class="btn primary" type="submit" form="commit-form" {% if batch.status != 'VALIDATED' %}disabled{% endif %}>4. Import selected rows as drafts</button> <span class="help">Rows with errors can't be imported. Likely duplicates are unticked by default.</span></p>{% endif %}</div>{% endif %}{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "pdf/base.html" %}{% load rich %}
+{% block student %}
+<div class="student">
+{% if design.show_fields.student_name %}<div>Student name: <span class="line"></span></div>{% endif %}
+{% if design.show_fields.roll_no %}<div>Roll no.: {% if design.roll_style == 'boxes' %}<span class="rollbox">{% for _ in roll_range %}<i></i>{% endfor %}</span>{% else %}<span class="line" style="min-width:120px"></span>{% endif %}</div>{% endif %}
+{% if design.show_fields.section %}<div>Section: <span class="line" style="min-width:60px"></span></div>{% endif %}
+</div>{% endblock %}
+{% block body %}
+{% if instructions %}<div class="instr"><b>Instructions:</b> {{ instructions|linebreaksbr }}</div>{% endif %}
+{% for s in sections %}
+<div class="sec"><h2><span>{{ s.title }}</span><span>{{ s.totals.attemptable_marks|money }} marks</span></h2>
+{% if s.instructions %}<div class="rule">{{ s.instructions }}</div>{% endif %}
+<div class="rule">{% if s.optional %}Attempt any {{ s.attempt_count }} of {{ s.totals.count }} questions.{% else %}Attempt all questions.{% endif %}</div>
+{% for q in s.questions %}
+<div class="q"><div class="no">Q{{ q.n }}.</div><div class="body">
+{% if q.snap.passage %}<div class="passage"><b>{{ q.snap.passage.title }}</b>{% rich q.snap.passage.content %}</div>{% endif %}
+<div class="rich">{% rich q.snap.content %}</div>
+{% if q.options %}<div class="opts">{% for o in q.options %}<div class="opt"><span class="l">({{ o.letter }})</span><span class="rich">{% rich o.content %}</span></div>{% endfor %}</div>{% endif %}
+{% for p in q.parts %}<div class="part"><span class="pl">({{ p.label }})</span><span class="rich">{% rich p.content %}</span><span class="pm">[{{ p.marks|money }}]</span></div>{% endfor %}
+</div><div class="mk">[{{ q.marks|money }} {% if q.marks == 1 %}Mark{% else %}Marks{% endif %}]</div></div>
+{% endfor %}</div>{% endfor %}
+<div class="total">Total: {{ attempt_total|money }} Marks</div>
+{% endblock %}

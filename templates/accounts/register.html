@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Register{% endblock %}
+{% block content %}
+<section class="auth-art"><div class="sun"></div><h1 style="animation:fadeUp .8s both">Your institution's exam workspace.</h1>
+<p style="animation:fadeUp .8s .15s both">You become the Institution Owner and can add teachers and reviewers afterwards.</p></section>
+<section class="auth-form"><div class="card"><h1 style="font-size:28px">Register your institution</h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn primary" type="submit">Create workspace</button></form>
+<p class="help"><a href="{% url 'accounts:login' %}">Already registered? Sign in</a></p></div></section>{% endblock %}

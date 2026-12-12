@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Users{% endblock %}
+{% block content %}<h1>User management</h1>
+<div class="card"><table><tr><th>User</th><th>Role</th><th></th></tr>
+{% for m in members %}<tr><td>{{ m.user.display_name }}<div class="help">{{ m.user.email }}</div></td>
+<td><form method="post" action="{% url 'institutions:member_update' m.id %}" class="row">{% csrf_token %}
+<select name="role" style="width:auto">{% for v,l in roles %}{% if v != 'OWNER' or can_owner %}<option value="{{ v }}" {% if v == m.role %}selected{% endif %}>{{ l }}</option>{% endif %}{% endfor %}</select>
+<button class="btn sm" name="action" value="role">Update</button><button class="btn sm danger" name="action" value="remove" onclick="return confirm('Remove this member?')">Remove</button></form></td><td></td></tr>{% endfor %}</table></div>
+<div class="card"><h2>Add member</h2><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn primary">Add</button></form></div>{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block title %}{% if question %}Edit {{ question.code }}{% else %}New question{% endif %}{% endblock %}
+{% block content %}
+<h1>{% if question %}Edit {{ question.code }}{% else %}New question{% endif %}</h1>
+{% if question %}<p class="muted">Saving creates a new version. {% if question.status != 'DRAFT' %}This question will return to <b>draft</b> and need review again.{% endif %}</p>{% endif %}
+{% for e in errors %}<div class="msg error">{{ e }}</div>{% endfor %}
+<form method="post" class="card" data-flags='{{ type_flags }}'>{% csrf_token %}
+{{ form.non_field_errors }}
+<div class="grid g3">
+<div><label for="id_curriculum_subject">Class / subject</label><select name="curriculum_subject" id="id_curriculum_subject" hx-get="{{ chapter_url }}" hx-target="#id_chapter" hx-trigger="change" required>
+<option value="">---------</option>{% for v,l in form.fields.curriculum_subject.choices %}{% if v %}<option value="{{ v.value }}" {% if form.curriculum_subject.value|stringformat:'s' == v.value|stringformat:'s' %}selected{% endif %}>{{ l }}</option>{% endif %}{% endfor %}</select>{{ form.curriculum_subject.errors }}</div>
+<div><label for="id_chapter">Chapter / unit</label><select name="chapter" id="id_chapter" hx-get="{{ topic_url }}" hx-target="#id_topic" hx-trigger="change" required>
+<option value="">---------</option>{% for c in form.fields.chapter.queryset %}<option value="{{ c.pk }}" {% if form.chapter.value|stringformat:'s' == c.pk|stringformat:'s' %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>{{ form.chapter.errors }}</div>
+<div><label for="id_topic">Topic</label><select name="topic" id="id_topic"><option value="">---------</option>{% for t in form.fields.topic.queryset %}<option value="{{ t.pk }}" {% if form.topic.value|stringformat:'s' == t.pk|stringformat:'s' %}selected{% endif %}>{{ t.name }}</option>{% endfor %}</select>{{ form.topic.errors }}</div>
+<div><label for="id_qtype">Question type</label><select name="qtype" id="id_qtype" required>{% for t in form.fields.qtype.queryset %}<option value="{{ t.pk }}" data-code="{{ t.code }}" {% if form.qtype.value|stringformat:'s' == t.pk|stringformat:'s' %}selected{% endif %}>{{ t.name }}</option>{% endfor %}</select>{{ form.qtype.errors }}</div>
+<div>{{ form.marks.label_tag }}{{ form.marks }}{{ form.marks.errors }}</div>
+<div>{{ form.difficulty.label_tag }}{{ form.difficulty }}</div>
+<div>{{ form.cognitive_level.label_tag }}{{ form.cognitive_level }}</div>
+<div>{{ form.language.label_tag }}{{ form.language }}</div>
+<div>{{ form.passage.label_tag }}{{ form.passage }}{{ form.passage.errors }}<div class="help">For comprehension. <a href="{% url 'question_bank:passages' %}">Manage passages</a></div></div>
+<div>{{ form.code.label_tag }}{{ form.code }}{{ form.code.errors }}</div>
+<div>{{ form.source_title.label_tag }}{{ form.source_title }}</div>
+<div>{{ form.source_note.label_tag }}{{ form.source_note }}</div>
+<div>{{ form.provenance.label_tag }}{{ form.provenance }}</div>
+<div>{{ form.rights_status.label_tag }}{{ form.rights_status }}</div>
+</div>
+{% include "components/question_fields.html" %}
+{% if question %}<label>Change note</label><input type="text" name="change_note" maxlength="250">{% endif %}
+<p style="margin-top:16px"><button class="btn primary" type="submit">Save</button> <a class="btn" href="{% url 'question_bank:list' %}">Cancel</a></p>
+</form>{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Generated papers{% endblock %}
+{% block content %}<div class="topbar"><div><h1>Generated papers</h1></div>
+<div class="row"><a class="btn {% if not f.status %}primary{% endif %}" href="?">All</a><a class="btn {% if f.status == 'DRAFT' %}primary{% endif %}" href="?status=DRAFT">Drafts</a><a class="btn {% if f.status == 'FINAL' %}primary{% endif %}" href="?status=FINAL">Finalized</a></div></div>
+<div class="card"><table><tr><th>Title</th><th>Class</th><th>Marks</th><th>Revision</th><th>Status</th><th>Updated</th></tr>
+{% for p in papers %}<tr><td><a href="{% url 'papers:editor' p.pk %}">{{ p.title }}</a></td><td>{{ p.curriculum_subject.grade.name }}</td><td>{{ p.total_marks|stringformat:"s" }}</td><td>r{{ p.revision_number }}</td>
+<td><span class="badge {% if p.status == 'FINAL' %}ok{% endif %}">{{ p.get_status_display }}</span> <span class="state {{ p.validation_state }}">{{ p.get_validation_state_display }}</span></td><td>{{ p.updated_at|date:"d M Y H:i" }}</td></tr>
+{% empty %}<tr><td colspan="6" class="muted">No papers yet. <a href="{% url 'generator:wizard' %}">Generate one</a>.</td></tr>{% endfor %}</table></div>{% endblock %}

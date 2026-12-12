@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Bulk import{% endblock %}
+{% block content %}<h1>Bulk import</h1><p class="muted">Upload questions as spreadsheets, Word documents or text-based PDFs. Imported questions are always created as <b>drafts</b>.</p>
+<div class="grid g2"><form method="post" enctype="multipart/form-data" class="card">{% csrf_token %}<h2>1. Upload</h2>
+<label>File (.xlsx, .csv, .docx, .pdf, or .zip with media)</label><input type="file" name="file" required>
+<label>Default class and subject (used when the file has no class column)</label><select name="curriculum_subject"><option value="">(read from file)</option>{% for o in offerings %}<option value="{{ o.pk }}">{{ o.grade.curriculum }} · {{ o.grade.name }} · {{ o.subject.name }}</option>{% endfor %}</select>
+<label>Reuse permission of this material</label><select name="rights_status">{% for v,l in rights %}<option value="{{ v }}" {% if v == 'UNKNOWN' %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+<label><input type="checkbox" name="use_ai" {% if not ai_enabled %}disabled{% endif %}> Use AI-assisted extraction (DOCX / PDF / text){% if not ai_enabled %} <span class="help">· not configured on this server</span>{% endif %}</label>
+<p><button class="btn primary">Upload and preview</button></p></form>
+<div class="card"><h2>Templates</h2><p><a class="btn" href="{% url 'imports:template' 'xlsx' %}">Download Excel template</a> <a class="btn" href="{% url 'imports:template' 'csv' %}">CSV template</a></p>
+<p class="help">For MCQs fill option_a … option_f and correct_option (a–f). Sub-questions use part1_text / part1_marks / part1_answer … part5. Images: put the file name in the <code>image</code> column and upload a .zip containing the spreadsheet and the images.</p></div></div>
+<div class="card"><h2>Recent imports</h2><table><tr><th>File</th><th>Status</th><th>Imported</th><th>When</th></tr>
+{% for b in batches %}<tr><td><a href="{% url 'imports:detail' b.pk %}">{{ b.filename }}</a></td><td><span class="badge {% if b.status == 'IMPORTED' %}ok{% elif b.status == 'UNSUPPORTED' or b.status == 'FAILED' %}bad{% endif %}">{{ b.get_status_display }}</span></td><td>{{ b.imported_count }}</td><td>{{ b.created_at|date:"d M H:i" }}</td></tr>{% empty %}<tr><td colspan="4" class="muted">None yet.</td></tr>{% endfor %}</table></div>{% endblock %}

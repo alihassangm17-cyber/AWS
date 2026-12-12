@@ -1,0 +1,11 @@
+[project]
+name = "institution-test-generator"
+version = "1.0.0"
+description = "Examination paper generation platform for educational institutions (V1: English)."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.development"
+python_files = ["test_*.py", "tests.py"]
+testpaths = ["tests", "apps"]
+addopts = "-q"

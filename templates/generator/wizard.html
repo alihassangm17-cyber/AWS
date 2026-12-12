@@ -1,0 +1,71 @@
+{% extends "base.html" %}{% load rich %}{% block title %}Paper generator{% endblock %}
+{% block content %}
+<h1>Paper generator</h1>
+<div class="steps">{% for n, label in steps %}<span class="{% if n == step %}cur{% endif %}">{{ n }}. {{ label }}</span>{% endfor %}</div>
+{% for e in errors %}<div class="msg error">{{ e }}</div>{% endfor %}
+{% if gen_errors %}<div class="msg error"><b>Generation failed</b><pre style="white-space:pre-wrap;margin:6px 0 0;font:inherit">{{ gen_errors }}</pre></div>{% endif %}
+<form method="post" class="card">{% csrf_token %}<input type="hidden" name="step" value="{{ step }}">
+{% if step == 1 %}
+<h2>Academic details</h2><div class="grid g2">
+<div><label>Class and subject (board / curriculum)</label><select name="curriculum_subject" required><option value="">---------</option>{% for o in offerings %}<option value="{{ o.pk }}" {% if state.curriculum_subject == o.pk|stringformat:'s' %}selected{% endif %}>{{ o.grade.curriculum }} · {{ o.grade.name }} · {{ o.subject.name }}</option>{% endfor %}</select></div>
+<div><label>Language</label><select name="language"><option value="EN" {% if state.language == 'EN' %}selected{% endif %}>English</option><option value="UR" {% if state.language == 'UR' %}selected{% endif %}>Urdu</option></select></div>
+<div><label>Examination title</label><input type="text" name="exam_title" value="{{ state.exam_title }}" placeholder="e.g. First Term Test"></div>
+<div><label>Blueprint name</label><input type="text" name="name" value="{{ state.name }}" placeholder="e.g. Class 9 English 50-mark test"></div></div>
+<p class="help">Institution: {{ institution.name }}</p>
+{% elif step == 2 %}
+<h2>Chapters and topics</h2>
+{% for c in chapters %}<div style="margin-bottom:8px"><label style="font-weight:700"><input type="checkbox" name="chapters" value="{{ c.c.pk }}" {% if c.selected %}checked{% endif %}> {{ c.c }}</label>
+<div style="margin-left:24px">{% for t in c.c.topics.all %}<label style="display:inline-block;font-weight:400;margin-right:12px"><input type="checkbox" name="topics" value="{{ t.pk }}" {% if t.pk|stringformat:'s' in selected_topics %}checked{% endif %}> {{ t.name }}</label>{% endfor %}</div></div>
+{% empty %}<p class="muted">No chapters configured for this class. Add them in the admin site.</p>{% endfor %}
+<p class="help">Leave topics unticked to allow every topic in the selected chapters.</p>
+{% elif step == 3 %}
+<h2>Marks distribution</h2><div class="grid g3">
+<div><label>Total marks (attemptable)</label><input type="number" step="0.25" min="0.25" name="total_marks" value="{{ state.total_marks }}" required></div>
+<div><label>Duration (minutes)</label><input type="number" min="1" name="duration_minutes" value="{{ state.duration_minutes }}" required></div></div>
+<label>General instructions</label><textarea name="instructions" rows="2">{{ state.instructions }}</textarea>
+<h3 style="margin-top:14px">Chapter weightage (optional, % of displayed marks)</h3>
+<table><tr><th>Chapter</th><th>Weight %</th><th>Tolerance (±pts)</th><th>Hard rule</th></tr>
+{% for c in chapters %}{% if c.selected %}<tr><td>{{ c.c }}</td><td><input type="number" step="1" min="0" max="100" name="weight_{{ c.c.pk }}" value="{{ c.w.percent|default:'' }}" style="width:90px"></td>
+<td><input type="number" min="0" max="50" name="tol_{{ c.c.pk }}" value="{{ c.w.tolerance|default:10 }}" style="width:90px"></td><td><input type="checkbox" name="hard_{{ c.c.pk }}" {% if c.w.hard %}checked{% endif %}></td></tr>{% endif %}{% endfor %}</table>
+<p class="help">A soft rule steers selection; a hard rule makes generation fail (with an explanation) if it cannot be met.</p>
+{% elif step == 4 %}
+<h2>Question types and difficulty</h2>
+<p class="muted">Question types and their marks are defined per section in the next step. Here you set the difficulty mix and reuse behaviour.</p>
+<div class="grid g3"><div><label>Easy %</label><input type="number" name="diff_EASY" min="0" max="100" value="{{ state.difficulty.EASY }}"></div><div><label>Medium %</label><input type="number" name="diff_MEDIUM" min="0" max="100" value="{{ state.difficulty.MEDIUM }}"></div><div><label>Hard %</label><input type="number" name="diff_HARD" min="0" max="100" value="{{ state.difficulty.HARD }}"></div>
+<div><label>Tolerance (± points)</label><input type="number" name="difficulty_tolerance" min="0" max="50" value="{{ state.difficulty_tolerance }}"></div>
+<div><label><input type="checkbox" name="difficulty_hard" {% if state.difficulty_hard %}checked{% endif %}> Treat as hard rule</label></div></div>
+<p class="help">Leave all three blank to ignore difficulty. Percentages must total 100.</p>
+<div class="grid g3"><div><label>Question reuse</label><select name="reuse_policy"><option value="ALLOW" {% if state.reuse_policy == 'ALLOW' %}selected{% endif %}>Allow reuse</option><option value="PENALIZE" {% if state.reuse_policy == 'PENALIZE' %}selected{% endif %}>Prefer questions not used recently</option><option value="EXCLUDE" {% if state.reuse_policy == 'EXCLUDE' %}selected{% endif %}>Exclude questions used recently</option></select></div>
+<div><label>"Recently" means (days)</label><input type="number" min="1" name="reuse_window_days" value="{{ state.reuse_window_days }}"></div></div>
+{% elif step == 5 %}
+<h2>Section configuration</h2>
+<div id="sections">{% for s in sections_view %}{% include "generator/_section_row.html" with i=forloop.counter0 s=s %}{% endfor %}</div>
+<button type="button" class="btn sm" id="add-section">+ Add section</button>
+<p style="margin-top:10px"><b>Displayed marks:</b> <span id="disp">{{ displayed_marks|money }}</span> · <b>Attemptable marks:</b> <span id="att">{{ attemptable_marks|money }}</span> <span class="help">(must equal the total marks: {{ state.total_marks }})</span></p>
+<template id="section-tpl">{% include "generator/_section_row.html" with i="__i__" s=blank_section %}</template>
+<script>
+(function(){const box=document.getElementById('sections');let n=box.children.length;
+function calc(){let d=0,a=0;box.querySelectorAll('.sec-row').forEach(r=>{const m=parseFloat(r.querySelector('[name^=sec_marks]').value)||0,x=parseInt(r.querySelector('[name^=sec_disp]').value)||0,y=parseInt(r.querySelector('[name^=sec_att]').value)||0;d+=m*x;a+=m*y});document.getElementById('disp').textContent=d;document.getElementById('att').textContent=a}
+document.getElementById('add-section').onclick=()=>{const t=document.getElementById('section-tpl').innerHTML.replaceAll('__i__',n++);box.insertAdjacentHTML('beforeend',t);calc()};
+box.addEventListener('input',calc);box.addEventListener('click',e=>{if(e.target.dataset.rm){e.target.closest('.sec-row').remove();calc()}});})();
+</script>
+{% elif step == 6 %}
+<h2>Review blueprint</h2>
+{% if problems %}<div class="msg error"><b>Fix these before generating:</b><ul>{% for p in problems %}<li>{{ p }}</li>{% endfor %}</ul></div>{% endif %}
+<table><tr><th>Section</th><th>Types</th><th>Marks each</th><th>Displayed</th><th>Attempt</th><th>Displayed marks</th><th>Attemptable marks</th></tr>
+{% for s in sections_view %}<tr><td>{{ s.title }}</td><td>{{ s.qtypes|join:", " }}</td><td>{{ s.marks_per_question }}</td><td>{{ s.displayed }}</td><td>{{ s.attempt }}</td><td></td><td></td></tr>{% endfor %}</table>
+<p>Total required <b>{{ state.total_marks }}</b> · displayed <b>{{ displayed_marks|money }}</b> · attemptable <b>{{ attemptable_marks|money }}</b> · {{ state.duration_minutes }} min</p>
+{% if availability %}<h3>Question availability</h3><table><tr><th>Section</th><th>Needed</th><th>Eligible in bank</th></tr>{% for a in availability %}<tr><td>{{ a.title }}</td><td>{{ a.required }}</td><td><span class="badge {% if a.ok %}ok{% else %}bad{% endif %}">{{ a.available }}</span></td></tr>{% endfor %}</table>
+{% for d in diagnostics %}<div class="msg warning"><pre style="white-space:pre-wrap;margin:0;font:inherit">{{ d.message }}</pre></div>{% endfor %}{% endif %}
+{% elif step == 7 %}
+<h2>Generate paper</h2>
+{% if problems %}<div class="msg error">Blueprint is incomplete: {{ problems|join:" " }}</div>{% else %}
+<div class="grid g2"><div><label>Paper title</label><input type="text" name="exam_title" value="{{ state.exam_title|default:state.name }}" required></div>
+<div><label>Blueprint name (for saving)</label><input type="text" name="name" value="{{ state.name }}"></div>
+<div><label>Random seed (optional)</label><input type="number" name="seed" placeholder="blank = new random paper"><div class="help">The same seed and bank reproduce the same paper.</div></div>
+<div><label><input type="checkbox" name="save_blueprint" checked> Save this configuration as a reusable blueprint</label></div></div>
+<p><button class="btn primary" name="action" value="generate">Generate paper</button></p>{% endif %}
+{% endif %}
+{% if step != 7 or problems %}<div class="row" style="margin-top:14px">{% if step > 1 %}<button class="btn" name="action" value="back" formnovalidate>Back</button>{% endif %}<button class="btn primary" name="action" value="next">{% if step == 6 %}Continue{% else %}Next{% endif %}</button></div>
+{% elif step == 7 %}<div class="row"><button class="btn" name="action" value="back" formnovalidate>Back</button></div>{% endif %}
+</form>{% endblock %}

@@ -1,0 +1,766 @@
+{
+ "label": "DEMO CONTENT. Not an official board question bank.",
+ "chapters": [
+  {
+   "number": 1,
+   "title": "Demo Chapter 1: Reading and Comprehension",
+   "topics": [
+    "Comprehension"
+   ]
+  },
+  {
+   "number": 2,
+   "title": "Demo Chapter 2: Grammar",
+   "topics": [
+    "Tenses",
+    "Parts of Speech",
+    "Voice and Speech"
+   ]
+  },
+  {
+   "number": 3,
+   "title": "Demo Chapter 3: Vocabulary and Writing",
+   "topics": [
+    "Vocabulary",
+    "Essay and Letter Writing"
+   ]
+  }
+ ],
+ "passages": {
+  "P1": {
+   "title": "The Value of Time",
+   "text": "Time is the most valuable thing a person can spend. Unlike money, it cannot be earned back once it is lost. Successful people plan their days carefully and avoid wasting even small moments. A student who studies for an hour every day will, over a year, learn far more than one who studies only before examinations. Therefore, wise people treat each hour as a treasure."
+  },
+  "P2": {
+   "title": "The Library",
+   "text": "The town library opens at eight o'clock every morning. Inside, shelves of books stretch from floor to ceiling, and the quiet air invites visitors to read. Mrs. Khan, the librarian, knows every reader by name and recommends a book for each of them. Many children visit after school, and on Saturdays the library holds a story hour that fills the reading room."
+  },
+  "P3": {
+   "title": "Rivers and Civilisation",
+   "text": "Most ancient civilisations grew beside great rivers. The water gave people drink, food and a way to travel, while floods left behind rich soil for farming. As villages grew into cities, rivers also carried goods and ideas between distant places. Even today, many of the world's largest cities stand on riverbanks."
+  }
+ },
+ "questions": [
+  {
+   "code": "DEMO-MCQ-01",
+   "type": "mcq",
+   "chapter": 2,
+   "topic": "Tenses",
+   "difficulty": "EASY",
+   "marks": 1,
+   "content": "She ___ to school every day.",
+   "options": [
+    "go",
+    "goes",
+    "going",
+    "gone"
+   ],
+   "correct": 1,
+   "explanation": "Singular subject takes 'goes'."
+  },
+  {
+   "code": "DEMO-MCQ-02",
+   "type": "mcq",
+   "chapter": 2,
+   "topic": "Tenses",
+   "difficulty": "EASY",
+   "marks": 1,
+   "content": "They ___ football yesterday.",
+   "options": [
+    "play",
+    "plays",
+    "played",
+    "playing"
+   ],
+   "correct": 2,
+   "explanation": "Past simple."
+  },
+  {
+   "code": "DEMO-MCQ-03",
+   "type": "mcq",
+   "chapter": 2,
+   "topic": "Tenses",
+   "difficulty": "MEDIUM",
+   "marks": 1,
+   "content": "By the time we arrived, the film ___.",
+   "options": [
+    "has started",
+    "had started",
+    "starts",
+    "was start"
+   ],
+   "correct": 1,
+   "explanation": "Past perfect for the earlier action."
+  },
+  {
+   "code": "DEMO-MCQ-04",
+   "type": "mcq",
+   "chapter": 2,
+   "topic": "Parts of Speech",
+   "difficulty": "EASY",
+   "marks": 1,
+   "content": "Choose the noun: 'The happy child sang loudly.'",
+   "options": [
+    "happy",
+    "sang",
+    "child",
+    "loudly"
+   ],
+   "correct": 2,
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-MCQ-05",
+   "type": "mcq",
+   "chapter": 2,
+   "topic": "Parts of Speech",
+   "difficulty": "MEDIUM",
+   "marks": 1,
+   "content": "In 'She quickly closed the door', 'quickly' is a/an ___.",
+   "options": [
+    "adjective",
+    "adverb",
+    "verb",
+    "noun"
+   ],
+   "correct": 1,
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-MCQ-06",
+   "type": "mcq",
+   "chapter": 2,
+   "topic": "Parts of Speech",
+   "difficulty": "EASY",
+   "marks": 1,
+   "content": "Which word is a conjunction?",
+   "options": [
+    "because",
+    "table",
+    "green",
+    "slowly"
+   ],
+   "correct": 0,
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-MCQ-07",
+   "type": "mcq",
+   "chapter": 2,
+   "topic": "Voice and Speech",
+   "difficulty": "MEDIUM",
+   "marks": 1,
+   "content": "The passive form of 'He wrote a letter' is ___.",
+   "options": [
+    "A letter is written by him.",
+    "A letter was written by him.",
+    "A letter has written him.",
+    "He was written a letter."
+   ],
+   "correct": 1,
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-MCQ-08",
+   "type": "mcq",
+   "chapter": 2,
+   "topic": "Voice and Speech",
+   "difficulty": "HARD",
+   "marks": 1,
+   "content": "Indirect speech of: He said, 'I am tired.'",
+   "options": [
+    "He said that he was tired.",
+    "He said that I am tired.",
+    "He says he is tired.",
+    "He said that he is tired."
+   ],
+   "correct": 0,
+   "explanation": "Backshift of tense and pronoun."
+  },
+  {
+   "code": "DEMO-MCQ-09",
+   "type": "mcq",
+   "chapter": 3,
+   "topic": "Vocabulary",
+   "difficulty": "EASY",
+   "marks": 1,
+   "content": "The synonym of 'big' is ___.",
+   "options": [
+    "small",
+    "large",
+    "thin",
+    "tiny"
+   ],
+   "correct": 1,
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-MCQ-10",
+   "type": "mcq",
+   "chapter": 3,
+   "topic": "Vocabulary",
+   "difficulty": "EASY",
+   "marks": 1,
+   "content": "The antonym of 'ancient' is ___.",
+   "options": [
+    "old",
+    "modern",
+    "early",
+    "historic"
+   ],
+   "correct": 1,
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-MCQ-11",
+   "type": "mcq",
+   "chapter": 3,
+   "topic": "Vocabulary",
+   "difficulty": "MEDIUM",
+   "marks": 1,
+   "content": "'Benevolent' most nearly means ___.",
+   "options": [
+    "kind",
+    "angry",
+    "careless",
+    "jealous"
+   ],
+   "correct": 0,
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-MCQ-12",
+   "type": "mcq",
+   "chapter": 1,
+   "topic": "Comprehension",
+   "difficulty": "MEDIUM",
+   "marks": 1,
+   "content": "An 'inference' is a conclusion drawn from ___.",
+   "options": [
+    "guessing",
+    "evidence",
+    "memory",
+    "luck"
+   ],
+   "correct": 1,
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-MCQ-13",
+   "type": "mcq",
+   "chapter": 1,
+   "topic": "Comprehension",
+   "difficulty": "EASY",
+   "marks": 1,
+   "content": "The main idea of a paragraph is its ___.",
+   "options": [
+    "longest sentence",
+    "central point",
+    "first word",
+    "title page"
+   ],
+   "correct": 1,
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-MCQ-14",
+   "type": "mcq",
+   "chapter": 3,
+   "topic": "Essay and Letter Writing",
+   "difficulty": "EASY",
+   "marks": 1,
+   "content": "A formal letter usually ends with ___.",
+   "options": [
+    "Yours sincerely",
+    "Love",
+    "Bye bye",
+    "See you"
+   ],
+   "correct": 0,
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-MCQ-15",
+   "type": "mcq",
+   "chapter": 1,
+   "topic": "Comprehension",
+   "difficulty": "HARD",
+   "marks": 1,
+   "content": "Which device is used in 'The wind whispered through the trees'?",
+   "options": [
+    "Simile",
+    "Personification",
+    "Alliteration",
+    "Hyperbole"
+   ],
+   "correct": 1,
+   "explanation": "Wind is given a human action."
+  },
+  {
+   "code": "DEMO-GRM-01",
+   "type": "grammar",
+   "chapter": 2,
+   "topic": "Tenses",
+   "difficulty": "EASY",
+   "marks": 1,
+   "content": "Fill in the blank with the correct form: 'He (be) ___ absent yesterday.'",
+   "answer": "was",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-GRM-02",
+   "type": "fill_blank",
+   "chapter": 2,
+   "topic": "Parts of Speech",
+   "difficulty": "EASY",
+   "marks": 1,
+   "content": "Fill in the blank: 'There are ___ apples in the basket.' (a/an/some)",
+   "answer": "some",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-GRM-03",
+   "type": "tenses",
+   "chapter": 2,
+   "topic": "Tenses",
+   "difficulty": "MEDIUM",
+   "marks": 1,
+   "content": "Rewrite in the present perfect tense: 'She writes a letter.'",
+   "answer": "She has written a letter.",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-GRM-04",
+   "type": "active_passive",
+   "chapter": 2,
+   "topic": "Voice and Speech",
+   "difficulty": "MEDIUM",
+   "marks": 1,
+   "content": "Change to passive voice: 'The teacher praised the student.'",
+   "answer": "The student was praised by the teacher.",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-GRM-05",
+   "type": "direct_indirect",
+   "chapter": 2,
+   "topic": "Voice and Speech",
+   "difficulty": "HARD",
+   "marks": 1,
+   "content": "Change to indirect speech: She said, 'I will call you tomorrow.'",
+   "answer": "She said that she would call me the next day.",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-GRM-06",
+   "type": "sentence_correction",
+   "chapter": 2,
+   "topic": "Tenses",
+   "difficulty": "MEDIUM",
+   "marks": 1,
+   "content": "Correct the sentence: 'He don't like tea.'",
+   "answer": "He doesn't like tea.",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-GRM-07",
+   "type": "sentence_correction",
+   "chapter": 2,
+   "topic": "Parts of Speech",
+   "difficulty": "EASY",
+   "marks": 1,
+   "content": "Correct the sentence: 'She is more taller than me.'",
+   "answer": "She is taller than I am.",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-GRM-08",
+   "type": "parts_of_speech",
+   "chapter": 2,
+   "topic": "Parts of Speech",
+   "difficulty": "EASY",
+   "marks": 1,
+   "content": "Identify the part of speech of the underlined word: 'The cat sat on the mat.' (on)",
+   "answer": "Preposition",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-GRM-09",
+   "type": "tenses",
+   "chapter": 2,
+   "topic": "Tenses",
+   "difficulty": "HARD",
+   "marks": 1,
+   "content": "Rewrite in the past perfect continuous tense: 'They study for two hours.'",
+   "answer": "They had been studying for two hours.",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-GRM-10",
+   "type": "active_passive",
+   "chapter": 2,
+   "topic": "Voice and Speech",
+   "difficulty": "EASY",
+   "marks": 1,
+   "content": "Change to active voice: 'The cake was eaten by the children.'",
+   "answer": "The children ate the cake.",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-VOC-01",
+   "type": "vocabulary",
+   "chapter": 3,
+   "topic": "Vocabulary",
+   "difficulty": "EASY",
+   "marks": 1,
+   "content": "Write the meaning of 'generous'.",
+   "answer": "Willing to give more than is expected or needed; kind and giving.",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-VOC-02",
+   "type": "synonym_antonym",
+   "chapter": 3,
+   "topic": "Vocabulary",
+   "difficulty": "EASY",
+   "marks": 1,
+   "content": "Write a synonym of 'rapid'.",
+   "answer": "Fast / quick",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-VOC-03",
+   "type": "synonym_antonym",
+   "chapter": 3,
+   "topic": "Vocabulary",
+   "difficulty": "MEDIUM",
+   "marks": 1,
+   "content": "Write an antonym of 'scarce'.",
+   "answer": "Plentiful / abundant",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-VOC-04",
+   "type": "vocabulary",
+   "chapter": 3,
+   "topic": "Vocabulary",
+   "difficulty": "MEDIUM",
+   "marks": 1,
+   "content": "Use 'reluctant' in a sentence of your own.",
+   "answer": "Any correct sentence showing the meaning 'unwilling'.",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-VOC-05",
+   "type": "vocabulary",
+   "chapter": 3,
+   "topic": "Vocabulary",
+   "difficulty": "HARD",
+   "marks": 1,
+   "content": "Write the meaning of 'meticulous'.",
+   "answer": "Showing great attention to detail; very careful and precise.",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-VOC-06",
+   "type": "synonym_antonym",
+   "chapter": 3,
+   "topic": "Vocabulary",
+   "difficulty": "EASY",
+   "marks": 1,
+   "content": "Write an antonym of 'victory'.",
+   "answer": "Defeat",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-SHT-01",
+   "type": "short",
+   "chapter": 1,
+   "topic": "Comprehension",
+   "difficulty": "EASY",
+   "marks": 3,
+   "content": "What is a synonym? Give two examples.",
+   "answer": "A synonym is a word with the same or nearly the same meaning as another word. Examples: big/large, happy/glad.",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-SHT-02",
+   "type": "short",
+   "chapter": 1,
+   "topic": "Comprehension",
+   "difficulty": "MEDIUM",
+   "marks": 3,
+   "content": "Explain the difference between a fact and an opinion.",
+   "answer": "A fact can be proved true; an opinion is a personal belief that cannot be proved.",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-SHT-03",
+   "type": "short",
+   "chapter": 2,
+   "topic": "Parts of Speech",
+   "difficulty": "EASY",
+   "marks": 3,
+   "content": "Define a noun and give three examples.",
+   "answer": "A noun names a person, place, thing or idea. e.g. teacher, Lahore, honesty.",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-SHT-04",
+   "type": "short",
+   "chapter": 2,
+   "topic": "Tenses",
+   "difficulty": "MEDIUM",
+   "marks": 3,
+   "content": "When do we use the present perfect tense? Give one example.",
+   "answer": "For actions completed at an unspecified time or linked to the present. e.g. I have finished my work.",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-SHT-05",
+   "type": "short",
+   "chapter": 2,
+   "topic": "Voice and Speech",
+   "difficulty": "MEDIUM",
+   "marks": 3,
+   "content": "What is the difference between active and passive voice?",
+   "answer": "In active voice the subject does the action; in passive voice the subject receives the action.",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-SHT-06",
+   "type": "short",
+   "chapter": 3,
+   "topic": "Essay and Letter Writing",
+   "difficulty": "EASY",
+   "marks": 3,
+   "content": "Why is a topic sentence important in a paragraph?",
+   "answer": "It states the main idea and guides the rest of the paragraph.",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-SHT-07",
+   "type": "short",
+   "chapter": 3,
+   "topic": "Vocabulary",
+   "difficulty": "MEDIUM",
+   "marks": 3,
+   "content": "What are prefixes? Give two examples.",
+   "answer": "Letters added to the beginning of a word to change its meaning, e.g. un-, re-.",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-SHT-08",
+   "type": "short",
+   "chapter": 3,
+   "topic": "Essay and Letter Writing",
+   "difficulty": "MEDIUM",
+   "marks": 3,
+   "content": "List three features of a formal letter.",
+   "answer": "Address and date, formal salutation, formal language, formal closing.",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-SHT-09",
+   "type": "short",
+   "chapter": 1,
+   "topic": "Comprehension",
+   "difficulty": "HARD",
+   "marks": 3,
+   "content": "How does context help us understand an unfamiliar word?",
+   "answer": "The surrounding words and sentences give clues about the meaning.",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-SHT-10",
+   "type": "short",
+   "chapter": 2,
+   "topic": "Parts of Speech",
+   "difficulty": "HARD",
+   "marks": 3,
+   "content": "Explain the difference between 'its' and 'it's'.",
+   "answer": "'Its' is possessive; 'it's' is a contraction of 'it is' or 'it has'.",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-SHT-11",
+   "type": "short",
+   "chapter": 3,
+   "topic": "Vocabulary",
+   "difficulty": "EASY",
+   "marks": 3,
+   "content": "What is an antonym? Give one example.",
+   "answer": "A word with the opposite meaning, e.g. hot/cold.",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-LNG-01",
+   "type": "long",
+   "chapter": 1,
+   "topic": "Comprehension",
+   "difficulty": "MEDIUM",
+   "marks": 5,
+   "content": "Explain how reading regularly improves a student's writing.",
+   "answer": "Reading builds vocabulary, models sentence structure and gives ideas for content.",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-LNG-02",
+   "type": "long",
+   "chapter": 2,
+   "topic": "Tenses",
+   "difficulty": "HARD",
+   "marks": 5,
+   "content": "Discuss the importance of grammar in clear communication.",
+   "answer": "Grammar prevents ambiguity and makes meaning precise.",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-ESS-01",
+   "type": "essay",
+   "chapter": 3,
+   "topic": "Essay and Letter Writing",
+   "difficulty": "MEDIUM",
+   "marks": 10,
+   "content": "Write an essay on 'The Importance of Education'.",
+   "answer": "",
+   "explanation": "Assess with the essay rubric."
+  },
+  {
+   "code": "DEMO-ESS-02",
+   "type": "essay",
+   "chapter": 3,
+   "topic": "Essay and Letter Writing",
+   "difficulty": "EASY",
+   "marks": 10,
+   "content": "Write an essay on 'My Favourite Season'.",
+   "answer": "",
+   "explanation": "Assess with the essay rubric."
+  },
+  {
+   "code": "DEMO-ESS-03",
+   "type": "essay",
+   "chapter": 3,
+   "topic": "Essay and Letter Writing",
+   "difficulty": "HARD",
+   "marks": 10,
+   "content": "Write an essay on 'The Role of Technology in Modern Life'.",
+   "answer": "",
+   "explanation": "Assess with the essay rubric."
+  },
+  {
+   "code": "DEMO-ESS-04",
+   "type": "essay",
+   "chapter": 3,
+   "topic": "Essay and Letter Writing",
+   "difficulty": "MEDIUM",
+   "marks": 10,
+   "content": "Write an essay on 'Honesty is the Best Policy'.",
+   "answer": "",
+   "explanation": "Assess with the essay rubric."
+  },
+  {
+   "code": "DEMO-LTR-01",
+   "type": "letter",
+   "chapter": 3,
+   "topic": "Essay and Letter Writing",
+   "difficulty": "MEDIUM",
+   "marks": 10,
+   "content": "Write a letter to your friend inviting him to your birthday party.",
+   "answer": "",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-LTR-02",
+   "type": "application",
+   "chapter": 3,
+   "topic": "Essay and Letter Writing",
+   "difficulty": "EASY",
+   "marks": 10,
+   "content": "Write an application to your principal requesting two days' leave.",
+   "answer": "",
+   "explanation": ""
+  },
+  {
+   "code": "DEMO-CMP-01",
+   "type": "comprehension",
+   "chapter": 1,
+   "topic": "Comprehension",
+   "difficulty": "MEDIUM",
+   "marks": 10,
+   "content": "Read the passage and answer the questions.",
+   "passage": "P1",
+   "parts": [
+    {
+     "text": "According to the passage, why can time not be earned back?",
+     "answer": "Because once it is lost it cannot be recovered, unlike money.",
+     "marks": 3
+    },
+    {
+     "text": "What example shows the benefit of daily study?",
+     "answer": "A student who studies an hour daily learns more in a year than one who studies only before exams.",
+     "marks": 3
+    },
+    {
+     "text": "Find a synonym of 'valuable' from the passage.",
+     "answer": "Precious / treasure (accept a close synonym).",
+     "marks": 4
+    }
+   ]
+  },
+  {
+   "code": "DEMO-CMP-02",
+   "type": "comprehension",
+   "chapter": 1,
+   "topic": "Comprehension",
+   "difficulty": "EASY",
+   "marks": 10,
+   "content": "Read the passage and answer the questions.",
+   "passage": "P2",
+   "parts": [
+    {
+     "text": "At what time does the library open?",
+     "answer": "At eight o'clock every morning.",
+     "marks": 3
+    },
+    {
+     "text": "What does Mrs. Khan do for each reader?",
+     "answer": "She recommends a book for each of them.",
+     "marks": 3
+    },
+    {
+     "text": "What happens in the library on Saturdays?",
+     "answer": "A story hour is held.",
+     "marks": 4
+    }
+   ]
+  },
+  {
+   "code": "DEMO-CMP-03",
+   "type": "comprehension",
+   "chapter": 1,
+   "topic": "Comprehension",
+   "difficulty": "HARD",
+   "marks": 10,
+   "content": "Read the passage and answer the questions.",
+   "passage": "P3",
+   "parts": [
+    {
+     "text": "Name two ways rivers helped ancient people.",
+     "answer": "Provided water/food and transport (also fertile soil).",
+     "marks": 3
+    },
+    {
+     "text": "How did floods help farming?",
+     "answer": "They left rich soil behind.",
+     "marks": 3
+    },
+    {
+     "text": "What does the passage suggest about cities today?",
+     "answer": "Many of the largest cities still stand on riverbanks.",
+     "marks": 4
+    }
+   ]
+  }
+ ]
+}

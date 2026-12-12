@@ -1,0 +1,60 @@
+{% extends "base.html" %}{% block title %}Design studio{% endblock %}
+{% block content %}
+<div class="topbar"><div><h1>Paper Design Studio</h1><div class="muted">{% if paper %}Paper: {{ paper.title }}{% else %}Profile: {{ profile.name }}{% endif %} · the preview uses the same templates as the PDF export.</div></div>
+<a class="btn" href="{% if paper %}{% url 'papers:editor' paper.pk %}{% else %}{% url 'branding:studio' %}{% endif %}">Back</a></div>
+<div class="studio">
+<form method="post" id="studio-form" class="card" hx-post="{{ request.path }}" hx-trigger="input changed delay:500ms, change delay:200ms" hx-target="#preview-holder" hx-vals='{"action":"preview"}' hx-swap="innerHTML" hx-sync="this:replace">
+{% csrf_token %}
+<h2>Template</h2><div class="row"><select name="template" style="flex:1">{% for k in dz.TEMPLATES %}<option value="{{ k }}" {% if cfg.template == k %}selected{% endif %}>{{ k|title }}</option>{% endfor %}</select>
+<button class="btn sm" type="submit" name="action" value="preset" hx-disable="true" formnovalidate title="Reset the options below to this template's preset">Apply preset</button></div>
+<h2 style="margin-top:14px">Institution (this paper only)</h2>
+<label>Institution name override</label><input type="text" name="institution_name_override" value="{{ cfg.institution_name_override }}" placeholder="{{ institution.name }}">
+<label>Tagline override</label><input type="text" name="tagline_override" value="{{ cfg.tagline_override }}" placeholder="{{ institution.tagline }}">
+<label>Header text</label><input type="text" name="header_text" value="{{ cfg.header_text }}" placeholder="{{ branding.header_text }}">
+<h2 style="margin-top:14px">Logo and banner</h2>
+<label>Logo</label><div class="row"><input type="hidden" name="logo_asset_id" id="f_logo" value="{{ cfg.logo_asset_id|default:'' }}"><input type="file" accept="image/*" data-upload="logo" data-target="f_logo"><label style="margin:0"><input type="checkbox" name="hide_logo" {% if cfg.hide_logo %}checked{% endif %}> No logo</label></div>
+<label>Second (right) logo</label><input type="hidden" name="logo_right_asset_id" id="f_logo_r" value="{{ cfg.logo_right_asset_id|default:'' }}"><input type="file" accept="image/*" data-upload="logo" data-target="f_logo_r">
+<label>Top banner</label><input type="hidden" name="banner_asset_id" id="f_banner" value="{{ cfg.banner_asset_id|default:'' }}"><input type="file" accept="image/*" data-upload="banner" data-target="f_banner"><button type="button" class="btn sm" onclick="document.getElementById('f_banner').value='';document.getElementById('studio-form').dispatchEvent(new Event('change'))">Remove banner</button>
+<div class="grid g3"><div><label>Logo position</label><select name="logo_position">{% for k in dz.LOGO_POSITIONS %}<option value="{{ k }}" {% if cfg.logo_position == k %}selected{% endif %}>{{ k|title }}</option>{% endfor %}</select></div>
+<div><label>Logo size (px)</label><input type="number" name="logo_size_px" min="24" max="200" value="{{ cfg.logo_size_px }}"></div>
+<div><label>Alignment</label><select name="header_align">{% for k in dz.ALIGNS %}<option value="{{ k }}" {% if cfg.header_align == k %}selected{% endif %}>{{ k|title }}</option>{% endfor %}</select></div>
+<div><label>Name size (pt)</label><input type="number" name="institution_name_size" min="12" max="40" value="{{ cfg.institution_name_size }}"></div>
+<div><label>Body font (pt)</label><input type="number" name="font_size" min="9" max="16" value="{{ cfg.font_size }}"></div>
+<div><label>Header spacing</label><input type="number" name="header_spacing" min="0" max="40" value="{{ cfg.header_spacing }}"></div>
+<div><label>Header background</label><input type="color" name="header_bg" value="{{ cfg.header_bg }}"></div>
+<div><label>Header text colour</label><input type="color" name="header_color" value="{{ cfg.header_color }}"></div>
+<div><label>Accent colour</label><input type="color" name="accent" value="{{ cfg.accent }}"></div>
+<div><label>Top border</label><select name="top_border">{% for k in dz.BORDERS %}<option value="{{ k }}" {% if cfg.top_border == k %}selected{% endif %}>{{ k|title }}</option>{% endfor %}</select></div></div>
+<label><input type="checkbox" name="show_institution_name" {% if cfg.show_institution_name %}checked{% endif %}> Show institution name</label>
+<label><input type="checkbox" name="separator" {% if cfg.separator %}checked{% endif %}> Horizontal separator under header</label>
+<h2 style="margin-top:14px">Header fields</h2><div class="grid g3">{% for k in show_field_names %}<label><input type="checkbox" name="show_{{ k }}" {% if k == 'exam_title' and cfg.show_fields.exam_title or k == 'class' and cfg.show_fields.class or k == 'subject' and cfg.show_fields.subject or k == 'date' and cfg.show_fields.date or k == 'academic_year' and cfg.show_fields.academic_year or k == 'student_name' and cfg.show_fields.student_name or k == 'roll_no' and cfg.show_fields.roll_no or k == 'section' and cfg.show_fields.section or k == 'total_marks' and cfg.show_fields.total_marks or k == 'duration' and cfg.show_fields.duration %}checked{% endif %}> {{ k|cut:"_" }}</label>{% endfor %}</div>
+<div class="grid g2"><div><label>Roll number</label><select name="roll_style">{% for k in dz.ROLL_STYLES %}<option value="{{ k }}" {% if cfg.roll_style == k %}selected{% endif %}>{{ k|title }}</option>{% endfor %}</select></div><div><label>Roll boxes</label><input type="number" name="roll_boxes" min="4" max="12" value="{{ cfg.roll_boxes }}"></div></div>
+<h2 style="margin-top:14px">Running header (pages after the first)</h2>
+<label><input type="checkbox" name="rh_enabled" {% if cfg.running_header.enabled %}checked{% endif %}> Show running header</label><input type="text" name="rh_text" value="{{ cfg.running_header.text }}" placeholder="Defaults to institution name and exam title">
+<h2 style="margin-top:14px">Footer</h2>
+<label><input type="checkbox" name="f_contact" {% if cfg.footer.contact %}checked{% endif %}> Contact details</label><label><input type="checkbox" name="f_website" {% if cfg.footer.website %}checked{% endif %}> Website</label>
+<label><input type="checkbox" name="f_page_number" {% if cfg.footer.page_number %}checked{% endif %}> Page numbers</label><label><input type="checkbox" name="f_exam_code" {% if cfg.footer.exam_code %}checked{% endif %}> Examination code</label>
+<label>Custom footer message</label><input type="text" name="f_text" value="{{ cfg.footer.text }}"><label>Confidentiality text</label><input type="text" name="f_confidentiality" value="{{ cfg.footer.confidentiality }}">
+<h2 style="margin-top:14px">Watermark</h2>
+<div class="grid g2"><div><label>Type</label><select name="wm_type">{% for k in dz.WM_TYPES %}<option value="{{ k }}" {% if cfg.watermark.type == k %}selected{% endif %}>{{ k|title }}</option>{% endfor %}</select></div>
+<div><label>Text</label><input type="text" name="wm_text" value="{{ cfg.watermark.text }}" placeholder="CONFIDENTIAL / SAMPLE"></div>
+<div><label>Opacity (0.02–0.6)</label><input type="number" step="0.02" min="0.02" max="0.6" name="wm_opacity" value="{{ cfg.watermark.opacity }}"></div>
+<div><label>Size (10–100)</label><input type="number" name="wm_size" min="10" max="100" value="{{ cfg.watermark.size }}"></div>
+<div><label>Rotation (°)</label><input type="number" name="wm_rotation" min="-90" max="90" value="{{ cfg.watermark.rotation }}"></div>
+<div><label>Position</label><select name="wm_position">{% for k in dz.WM_POSITIONS %}<option value="{{ k }}" {% if cfg.watermark.position == k %}selected{% endif %}>{{ k|title }}</option>{% endfor %}</select></div>
+<div><label>Pages</label><select name="wm_pages">{% for k in dz.WM_PAGES %}<option value="{{ k }}" {% if cfg.watermark.pages == k %}selected{% endif %}>{{ k|title }}</option>{% endfor %}</select></div></div>
+<label>Watermark image</label><input type="hidden" name="wm_asset_id" id="f_wm" value="{{ cfg.watermark.asset_id|default:'' }}"><input type="file" accept="image/*" data-upload="watermark" data-target="f_wm">
+<p style="margin-top:16px"><button class="btn primary" type="submit" name="action" value="save" hx-disable="true">Save design</button></p>
+{% if paper %}<div class="row"><input type="text" name="profile_name" placeholder="Profile name" style="max-width:220px"><button class="btn sm" type="submit" name="action" value="save_as_profile">Save as reusable profile</button></div>{% endif %}
+</form>
+<div><div class="row" style="margin-bottom:6px"><b>Live preview</b><span class="help">Page numbers and the running header appear in the PDF.</span></div><div id="preview-holder"><iframe class="preview-frame" id="preview-frame" srcdoc="{{ html }}" title="Paper preview"></iframe></div></div></div>
+<script>
+document.querySelectorAll("[data-upload]").forEach(inp => inp.addEventListener("change", async () => {
+  const fd = new FormData(); fd.append("image", inp.files[0]); fd.append("kind", inp.dataset.upload);
+  const tok = document.querySelector("[name=csrfmiddlewaretoken]").value;
+  const r = await fetch("{% url 'branding:upload' %}", {method:"POST", body: fd, headers: {"X-CSRFToken": tok}});
+  const j = await r.json(); if (!r.ok) { alert(j.error); return; }
+  document.getElementById(inp.dataset.target).value = j.asset_id;
+  document.getElementById("studio-form").dispatchEvent(new Event("change", {bubbles:true}));
+}));
+</script>{% endblock %}

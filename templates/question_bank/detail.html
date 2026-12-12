@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% load rich %}{% block title %}{{ q.code }}{% endblock %}
+{% block content %}
+<div class="topbar"><div><h1>{{ q.code }} <span class="badge">{{ q.get_status_display }}</span>{% if q.provenance == 'AI_DRAFT' %} <span class="badge warn">AI-assisted draft</span>{% endif %}</h1>
+<div class="muted">{{ q.qtype.name }} · {{ q.chapter }} · {{ q.get_difficulty_display }} · {{ q.marks|money }} mark{{ q.marks|pluralize }} · v{{ v.number }} · {{ q.bank.ownership }}</div></div>
+<div class="row">{% if own and can_write %}<a class="btn" href="{% url 'question_bank:edit' q.pk %}">Edit</a>{% endif %}</div></div>
+<div class="grid g2"><div class="card">
+{% if q.passage %}<h3>Passage: {{ q.passage.title }}</h3><div class="rich">{% rich q.passage.content %}</div><hr>{% endif %}
+<div class="rich">{% rich v.content %}</div>
+{% if options %}<ol type="A">{% for o in options %}<li {% if o.is_correct %}style="font-weight:700"{% endif %}><span class="rich">{% rich o.content %}</span>{% if o.is_correct %} ✓{% endif %}</li>{% endfor %}</ol>{% endif %}
+{% for p in parts %}<div class="rich"><b>({{ p.label }})</b> {% rich p.content %} <span class="badge">{{ p.marks|money }}</span>{% if p.answer %}<div class="help">Answer:</div>{% rich p.answer %}{% endif %}</div>{% endfor %}
+{% if v.answer %}<h3>Expected answer</h3><div class="rich">{% rich v.answer %}</div>{% endif %}
+{% if v.rubric %}<h3>Rubric</h3><ul>{% for r in v.rubric %}<li>{{ r.criterion }}: {{ r.weight }}%</li>{% endfor %}</ul>{% endif %}
+{% if v.explanation %}<h3>Explanation</h3><div class="rich">{% rich v.explanation %}</div>{% endif %}</div>
+<div><div class="card"><h2>Workflow</h2>
+{% if allowed %}<form method="post" action="{% url 'question_bank:transition' q.pk %}">{% csrf_token %}<label>Comment (required to reject)</label><input type="text" name="comment">
+<div class="row" style="margin-top:8px">{% for s in allowed %}<button class="btn sm" name="to" value="{{ s }}">{{ s|title }}</button>{% endfor %}</div></form>{% else %}<p class="muted">No actions available for your role.</p>{% endif %}</div>
+<div class="card"><h2>Provenance</h2><p>{{ q.get_provenance_display }} · rights: {{ q.get_rights_status_display }}{% if q.source %}<br>Source: {{ q.source.title }}{% endif %}{% if q.source_note %} ({{ q.source_note }}){% endif %}</p></div>
+<div class="card"><h2>Versions</h2>{% for ver in versions %}<div class="help">v{{ ver.number }} · {{ ver.created_at|date:"d M Y H:i" }} · {{ ver.change_note }}</div>{% endfor %}</div>
+<div class="card"><h2>Review history</h2>{% for r in reviews %}<div class="help">{{ r.created_at|date:"d M H:i" }} {{ r.from_status }} → {{ r.to_status }} {{ r.comment }}</div>{% empty %}<span class="muted">None</span>{% endfor %}</div></div></div>
+{% endblock %}
